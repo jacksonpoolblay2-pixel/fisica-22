@@ -1,0 +1,3816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FÍSICA QUEST — A Jornada Pelo Universo</title>
+  <!-- Fontes Pixel Art Clássicas 16-bit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       1. VARIÁVEIS E IDENTIDADE VISUAL 16-BIT ESPACIAL
+       ========================================================================= */
+    :root {
+      --bg-space-deep: #050816;
+      --bg-space-mid: #0b132b;
+      --bg-panel: #101b3f;
+      --bg-panel-dark: #070d24;
+      --border-light: #5c7cfa;
+      --border-highlight: #a5b4fc;
+      --border-dark: #1a2554;
+
+      /* Cores Temáticas das Casas & Jogadores */
+      --tile-blue: #1c7ed6;
+      --tile-blue-hi: #4dabf7;
+      --tile-yellow: #f59f00;
+      --tile-yellow-hi: #ffd43b;
+      --tile-green: #2b8a3e;
+      --tile-green-hi: #51cf66;
+      --tile-red: #c92a2a;
+      --tile-red-hi: #ff6b6b;
+      --tile-purple: #7048e8;
+      --tile-purple-hi: #b197fc;
+      --tile-start: #0ca678;
+      --tile-end: #e67700;
+
+      --text-main: #f8f9fa;
+      --text-muted: #adb5bd;
+      --gold: #ffd43b;
+      --cyan-glow: #3bc9db;
+      --pixel-font: 'Press Start 2P', monospace;
+      --retro-body: 'VT323', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      image-rendering: pixelated;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-space-deep);
+      color: var(--text-main);
+      font-family: var(--retro-body);
+      overflow: hidden;
+    }
+
+    /* Tremor suave para eventos de Falha Física */
+    @keyframes screenShake16Bit {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
+    }
+
+    .screen-shake {
+      animation: screenShake16Bit 0.34s steps(2);
+    }
+
+    /* =========================================================================
+       2. FUNDO ESPACIAL PARALLAX & OVERLAY CRT RETRÔ
+       ========================================================================= */
+    #space-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.24) 50%
+      );
+      background-size: 100% 4px;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0.42;
+      transition: opacity 0.25s ease;
+    }
+
+    .crt-overlay.disabled {
+      opacity: 0;
+    }
+
+    /* =========================================================================
+       3. COMPONENTES RETRO PIXEL ART (BORDAS CHANFRADAS, BOTÕES, JANELAS)
+       ========================================================================= */
+    .pixel-box {
+      background: var(--bg-panel);
+      border: 4px solid var(--border-light);
+      box-shadow:
+        inset -4px -4px 0px var(--border-dark),
+        inset 4px 4px 0px var(--border-highlight),
+        0 8px 0px rgba(0, 0, 0, 0.72);
+      position: relative;
+    }
+
+    .pixel-box-dark {
+      background: var(--bg-panel-dark);
+      border: 3px solid #364fc7;
+      box-shadow: inset 3px 3px 0px #030612;
+    }
+
+    .pixel-btn {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.66rem, 1.25vw, 0.88rem);
+      color: #ffffff;
+      background: #2b449c;
+      border: 4px solid #748ffc;
+      box-shadow:
+        inset -4px -4px 0px #182866,
+        inset 4px 4px 0px #91a7ff,
+        0 5px 0px #060a1c;
+      padding: 13px 18px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform 0.08s ease, filter 0.12s ease, box-shadow 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-shadow: 2px 2px 0px #070b1e;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.18);
+      transform: translateY(-2px);
+      box-shadow:
+        inset -4px -4px 0px #182866,
+        inset 4px 4px 0px #bac8ff,
+        0 7px 0px #060a1c;
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        inset -2px -2px 0px #182866,
+        inset 2px 2px 0px #91a7ff,
+        0 2px 0px #060a1c;
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.55);
+    }
+
+    .pixel-btn.btn-gold {
+      background: #d97706;
+      border-color: #ffd43b;
+      box-shadow:
+        inset -4px -4px 0px #92400e,
+        inset 4px 4px 0px #ffe066,
+        0 5px 0px #060a1c;
+    }
+
+    .pixel-btn.btn-green {
+      background: #2b8a3e;
+      border-color: #69db7c;
+      box-shadow:
+        inset -4px -4px 0px #1b5e20,
+        inset 4px 4px 0px #8ce99a,
+        0 5px 0px #060a1c;
+    }
+
+    .pixel-btn.btn-red {
+      background: #c92a2a;
+      border-color: #ff8787;
+      box-shadow:
+        inset -4px -4px 0px #7f1d1d,
+        inset 4px 4px 0px #ffa8a8,
+        0 5px 0px #060a1c;
+    }
+
+    .pixel-btn.btn-purple {
+      background: #5f3dc4;
+      border-color: #b197fc;
+      box-shadow:
+        inset -4px -4px 0px #3b1f8c,
+        inset 4px 4px 0px #d0bfff,
+        0 5px 0px #060a1c;
+    }
+
+    .pixel-btn.btn-sm {
+      font-size: 0.58rem;
+      padding: 8px 10px;
+      border-width: 3px;
+    }
+
+    /* =========================================================================
+       4. GERENCIAMENTO DE TELAS (SCREENS)
+       ========================================================================= */
+    .screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: screenFadeIn 0.25s ease-out;
+    }
+
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* =========================================================================
+       5. TELA 1: MENU PRINCIPAL
+       ========================================================================= */
+    .menu-container {
+      max-width: 740px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      padding: 20px 24px;
+      background: linear-gradient(180deg, rgba(16, 27, 63, 0.94) 0%, rgba(7, 13, 36, 0.98) 100%);
+      border: 4px solid #ffd43b;
+      box-shadow:
+        inset -4px -4px 0px #b45309,
+        inset 4px 4px 0px #fff3bf,
+        0 10px 0px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(255, 212, 59, 0.22);
+      width: 100%;
+    }
+
+    .logo-title {
+      font-family: var(--pixel-font);
+      font-size: clamp(1.4rem, 4.3vw, 2.65rem);
+      color: #ffd43b;
+      text-shadow:
+        4px 4px 0px #c92a2a,
+        -2px -2px 0px #1c7ed6;
+      letter-spacing: 2px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .logo-subtitle {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.6rem, 1.45vw, 0.9rem);
+      color: #74c0fc;
+      text-shadow: 2px 2px 0px #070d24;
+      letter-spacing: 2px;
+    }
+
+    .menu-art-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin: 2px 0 6px;
+    }
+
+    .floating-sprite {
+      animation: floatSprite 2.6s ease-in-out infinite;
+    }
+
+    .floating-sprite.delay-1 { animation-delay: 0.7s; }
+    .floating-sprite.delay-2 { animation-delay: 1.4s; }
+
+    @keyframes floatSprite {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .menu-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .menu-footer-badge {
+      font-family: var(--pixel-font);
+      font-size: 0.56rem;
+      color: #91a7ff;
+      opacity: 0.92;
+    }
+
+    /* =========================================================================
+       6. TELA 2: CONFIGURAÇÃO DA PARTIDA
+       ========================================================================= */
+    .setup-card {
+      max-width: 820px;
+      width: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-title {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.86rem, 2vw, 1.24rem);
+      color: var(--gold);
+      text-shadow: 3px 3px 0px #070d24;
+      text-align: center;
+    }
+
+    .player-count-selector {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count-btn.selected {
+      background: #f59f00;
+      border-color: #fff3bf;
+      box-shadow:
+        inset -4px -4px 0px #b45309,
+        inset 4px 4px 0px #ffe066,
+        0 5px 0px #060a1c;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .player-config-slot {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-slot-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .robot-preview-box {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #040714;
+      border: 3px solid #4c6ef5;
+    }
+
+    .player-slot-controls {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .player-slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--pixel-font);
+      font-size: 0.68rem;
+      color: #91a7ff;
+    }
+
+    .pixel-input {
+      width: 100%;
+      background: #050816;
+      border: 3px solid #4c6ef5;
+      color: #ffffff;
+      font-family: var(--retro-body);
+      font-size: 1.45rem;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    .pixel-input:focus {
+      border-color: #ffd43b;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border: 3px solid #1a2554;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .color-swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px #ffd43b;
+      transform: scale(1.14);
+    }
+
+    .setup-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       7. TELA 3: TABULEIRO E INTERFACE DA PARTIDA
+       ========================================================================= */
+    #screen-game {
+      padding: 8px;
+      justify-content: stretch;
+      align-items: stretch;
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 355px;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+    }
+
+    /* Área Esquerda: Tabuleiro Espacial */
+    .board-viewport {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .board-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 3px solid #2b449c;
+      flex-wrap: wrap;
+      z-index: 5;
+    }
+
+    .board-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.98rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(5, 8, 22, 0.85);
+      padding: 2px 7px;
+      border: 2px solid #2b449c;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid #fff;
+    }
+
+    .board-canvas-area {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 290px;
+    }
+
+    #board-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    .tile-group {
+      cursor: pointer;
+    }
+
+    .tile-group:hover .tile-shape {
+      filter: brightness(1.24);
+    }
+
+    .board-scanner-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      font-size: 1.16rem;
+      color: #d0ebff;
+      min-height: 36px;
+    }
+
+    .scanner-badge {
+      font-family: var(--pixel-font);
+      font-size: 0.54rem;
+      padding: 4px 7px;
+      border: 2px solid #748ffc;
+      background: #101b3f;
+      color: #ffd43b;
+      white-space: nowrap;
+    }
+
+    /* Peões dos Astronautas sobre o Tabuleiro */
+    .pawn-token {
+      cursor: pointer;
+    }
+
+    .pawn-token.moving-step {
+      filter: drop-shadow(0 0 9px rgba(255, 212, 59, 0.95));
+    }
+
+    @keyframes robotHoverIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .pawn-idle-float {
+      animation: robotHoverIdle 1.3s ease-in-out infinite;
+    }
+
+    @keyframes robotFlyArc {
+      0% { transform: translateY(0px) scale(1); }
+      45% { transform: translateY(-22px) scale(1.18) rotate(-5deg); }
+      100% { transform: translateY(0px) scale(1.04) rotate(0deg); }
+    }
+
+    .pawn-anim-fly {
+      animation: robotFlyArc 0.56s ease-in-out;
+    }
+
+    @keyframes robotWalkStep {
+      0% { transform: translateY(0px) rotate(0deg); }
+      30% { transform: translateY(-5px) rotate(-6deg); }
+      70% { transform: translateY(-2px) rotate(6deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .pawn-anim-walk {
+      animation: robotWalkStep 0.54s ease-in-out;
+    }
+
+    @keyframes robotCarDrive {
+      0% { transform: translateY(0px) scaleX(1.08); }
+      50% { transform: translateY(-3px) scaleX(1.14); }
+      100% { transform: translateY(0px) scaleX(1.08); }
+    }
+
+    .pawn-anim-car {
+      animation: robotCarDrive 0.52s linear;
+    }
+
+    @keyframes robotTeleportStep {
+      0% { opacity: 1; transform: scale(1) scaleY(1); }
+      35% { opacity: 0.15; transform: scale(0.35) scaleY(1.65); }
+      65% { opacity: 0.15; transform: scale(0.35) scaleY(1.65); }
+      100% { opacity: 1; transform: scale(1.08) scaleY(1); }
+    }
+
+    .pawn-anim-teleport {
+      animation: robotTeleportStep 0.54s ease-in-out;
+    }
+
+    @keyframes legSwingLeft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes legSwingRight {
+      0%, 100% { transform: translateY(-4px); }
+      50% { transform: translateY(0px); }
+    }
+
+    .pawn-leg-left {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: legSwingLeft 0.28s infinite;
+    }
+
+    .pawn-leg-right {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: legSwingRight 0.28s infinite;
+    }
+
+    @keyframes jetFlameFlick {
+      0%, 100% { opacity: 0.95; transform: scaleY(1.1); }
+      50% { opacity: 0.5; transform: scaleY(0.75); }
+    }
+
+    .pawn-jet-flame {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: jetFlameFlick 0.16s infinite;
+    }
+
+    /* Painel Lateral Direito */
+    .game-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .sidebar-top-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .turn-banner {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .turn-label {
+      font-family: var(--pixel-font);
+      font-size: 0.56rem;
+      color: #91a7ff;
+    }
+
+    .turn-player-name {
+      font-family: var(--pixel-font);
+      font-size: 0.82rem;
+      color: #ffd43b;
+      text-shadow: 2px 2px 0px #050816;
+      word-break: break-word;
+    }
+
+    .turn-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 1.08rem;
+      color: #e7f5ff;
+      flex-wrap: wrap;
+    }
+
+    .combo-pill {
+      font-family: var(--pixel-font);
+      font-size: 0.5rem;
+      background: #5f3dc4;
+      border: 2px solid #d0bfff;
+      color: #fff;
+      padding: 2px 6px;
+    }
+
+    /* Área do Dado Virtual */
+    .dice-panel {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .dice-box {
+      width: 72px;
+      height: 72px;
+      background: #f8f9fa;
+      border: 4px solid #1a2554;
+      box-shadow:
+        inset -4px -4px 0px #ced4da,
+        inset 4px 4px 0px #ffffff,
+        0 5px 0px #050816;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 8px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .dice-box.rolling {
+      animation: diceShake 0.14s infinite;
+      background: #fff3bf;
+    }
+
+    @keyframes diceShake {
+      0% { transform: rotate(-7deg) scale(1.05); }
+      50% { transform: rotate(7deg) scale(0.96); }
+      100% { transform: rotate(-5deg) scale(1.04); }
+    }
+
+    .dice-pip {
+      width: 12px;
+      height: 12px;
+      background: #181a2f;
+      border-radius: 2px;
+      align-self: center;
+      justify-self: center;
+      opacity: 0;
+    }
+
+    .dice-pip.active {
+      opacity: 1;
+    }
+
+    .dice-pip.red-pip {
+      background: #c92a2a;
+      width: 14px;
+      height: 14px;
+    }
+
+    .dice-readout {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .dice-num-text {
+      font-family: var(--pixel-font);
+      font-size: 0.72rem;
+      color: #ffd43b;
+    }
+
+    .dice-hint-text {
+      font-size: 1.08rem;
+      color: #ced4da;
+      line-height: 1.15;
+    }
+
+    /* Placar dos Jogadores + Cartas Cósmicas */
+    .scoreboard-panel {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .panel-mini-title {
+      font-family: var(--pixel-font);
+      font-size: 0.6rem;
+      color: #74c0fc;
+      margin-bottom: 2px;
+    }
+
+    .player-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: #070d24;
+      border: 2px solid #2b449c;
+      font-size: 1.18rem;
+    }
+
+    .player-score-row.active-turn {
+      border-color: #ffd43b;
+      background: #15224d;
+      box-shadow: inset 0 0 0 1px #ffd43b;
+    }
+
+    .player-score-row.skipped {
+      opacity: 0.65;
+    }
+
+    .score-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .pawn-dot-badge {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .score-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+
+    .score-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--pixel-font);
+      font-size: 0.58rem;
+      color: #ffd43b;
+      white-space: nowrap;
+    }
+
+    .card-badge-btn {
+      font-family: var(--pixel-font);
+      font-size: 0.5rem;
+      background: #7048e8;
+      border: 2px solid #d0bfff;
+      color: #ffffff;
+      padding: 3px 6px;
+      cursor: pointer;
+    }
+
+    .card-badge-btn:hover:not(:disabled) {
+      filter: brightness(1.2);
+    }
+
+    .card-badge-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .player-cards-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+      padding-left: 21px;
+    }
+
+    .mini-card-chip {
+      font-family: var(--pixel-font);
+      font-size: 0.46rem;
+      background: #2b195e;
+      border: 1.5px solid #d0bfff;
+      color: #f3f0ff;
+      padding: 2px 5px;
+    }
+
+    /* Histórico das Últimas Jogadas */
+    .log-panel {
+      padding: 9px 10px;
+      flex: 1;
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .log-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 4px;
+      font-size: 1.12rem;
+      line-height: 1.15;
+    }
+
+    .log-entry {
+      padding: 4px 7px;
+      background: rgba(16, 27, 63, 0.72);
+      border-left: 3px solid #5c7cfa;
+    }
+
+    .log-entry.good { border-left-color: #51cf66; color: #d3f9d8; }
+    .log-entry.bad { border-left-color: #ff6b6b; color: #ffe3e3; }
+    .log-entry.special { border-left-color: #ffd43b; color: #fff3bf; }
+
+    /* =========================================================================
+       8. JANELA MODAL DE CARTA / DESAFIO DE FÍSICA (SEM ESCONDER TABULEIRO)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 18, 0.66);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: screenFadeIn 0.18s ease-out;
+    }
+
+    .card-modal {
+      max-width: 630px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #0d1736;
+      border: 4px solid #74c0fc;
+      box-shadow:
+        inset -4px -4px 0px #182866,
+        inset 4px 4px 0px #d0ebff,
+        0 12px 0px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(59, 201, 219, 0.25);
+    }
+
+    .card-modal.type-blue { border-color: #4dabf7; }
+    .card-modal.type-yellow { border-color: #ffd43b; }
+    .card-modal.type-green { border-color: #51cf66; }
+    .card-modal.type-red { border-color: #ff6b6b; }
+    .card-modal.type-purple { border-color: #b197fc; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-type-tag {
+      font-family: var(--pixel-font);
+      font-size: 0.62rem;
+      padding: 6px 10px;
+      border: 2px solid #ffffff;
+      text-transform: uppercase;
+    }
+
+    .tag-blue { background: #1c7ed6; }
+    .tag-yellow { background: #d97706; color: #fff; }
+    .tag-green { background: #2b8a3e; }
+    .tag-red { background: #c92a2a; }
+    .tag-purple { background: #7048e8; }
+
+    .card-topic-badge {
+      font-family: var(--pixel-font);
+      font-size: 0.56rem;
+      color: #ffd43b;
+    }
+
+    .card-question-text {
+      font-size: 1.52rem;
+      line-height: 1.25;
+      color: #ffffff;
+      background: #060b1d;
+      padding: 12px 14px;
+      border: 3px solid #2b449c;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #14224d;
+      border: 3px solid #4c6ef5;
+      color: #f8f9fa;
+      font-family: var(--retro-body);
+      font-size: 1.38rem;
+      line-height: 1.15;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #1d3270;
+      border-color: #ffd43b;
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-family: var(--pixel-font);
+      font-size: 0.68rem;
+      color: #ffd43b;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: #1e5631;
+      border-color: #69db7c;
+      color: #ebfbee;
+    }
+
+    .option-btn.wrong {
+      background: #6b1d1d;
+      border-color: #ff8787;
+      color: #ffe3e3;
+    }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border: 3px solid #74c0fc;
+      background: #060b1d;
+      font-size: 1.32rem;
+      line-height: 1.22;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feedback-box.active {
+      display: flex;
+    }
+
+    .feedback-title {
+      font-family: var(--pixel-font);
+      font-size: 0.72rem;
+    }
+
+    .feedback-title.ok { color: #69db7c; }
+    .feedback-title.fail { color: #ff8787; }
+
+    /* =========================================================================
+       9. TELAS SECUNDÁRIAS: COMO JOGAR, SOBRE, CONFIGURAÇÕES, VITÓRIA
+       ========================================================================= */
+    .info-modal-card {
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-text {
+      font-size: 1.35rem;
+      line-height: 1.28;
+      color: #e7f5ff;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 1.28rem;
+      line-height: 1.22;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      background: #070d24;
+      border: 3px solid #364fc7;
+      font-size: 1.38rem;
+    }
+
+    /* Tela de Vitória */
+    .victory-card {
+      max-width: 660px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      border-color: #ffd43b;
+      box-shadow:
+        inset -4px -4px 0px #b45309,
+        inset 4px 4px 0px #fff3bf,
+        0 12px 0px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(255, 212, 59, 0.35);
+    }
+
+    .victory-banner {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.95rem, 2.5vw, 1.5rem);
+      color: #ffd43b;
+      text-shadow: 3px 3px 0px #c92a2a;
+      line-height: 1.35;
+    }
+
+    .winner-highlight {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.85rem, 2vw, 1.25rem);
+      color: #69db7c;
+      text-shadow: 2px 2px 0px #070d24;
+    }
+
+    .podium-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .podium-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #070d24;
+      border: 3px solid #4c6ef5;
+      font-size: 1.35rem;
+    }
+
+    .podium-item.first {
+      border-color: #ffd43b;
+      background: #1b2854;
+    }
+
+    /* =========================================================================
+       10. RESPONSIVIDADE (DESKTOP, TABLET E CELULAR)
+       ========================================================================= */
+    @media (max-width: 980px) {
+      html, body {
+        overflow: auto;
+      }
+
+      #screen-game {
+        position: relative;
+        min-height: 100vh;
+        height: auto;
+        overflow: visible;
+      }
+
+      .game-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .board-viewport {
+        min-height: 410px;
+      }
+
+      .board-canvas-area {
+        min-height: 310px;
+      }
+
+      .game-sidebar {
+        height: auto;
+        overflow: visible;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .pixel-btn {
+        padding: 11px 12px;
+        font-size: 0.62rem;
+      }
+
+      .board-legend {
+        font-size: 0.88rem;
+      }
+
+      .card-question-text {
+        font-size: 1.32rem;
+      }
+
+      .option-btn {
+        font-size: 1.22rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fundo Espacial Animado em Camadas -->
+  <canvas id="space-bg-canvas"></canvas>
+
+  <!-- Canvas de Partículas, Confetes e Efeitos Visuais 16-Bit -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Scanlines Retrô Opcionais -->
+  <div id="crt-overlay" class="crt-overlay"></div>
+
+  <!-- =======================================================================
+       TELA 1: MENU PRINCIPAL
+       ======================================================================= -->
+  <section id="screen-menu" class="screen active" aria-label="Menu Principal">
+    <div class="menu-container">
+      <div class="logo-wrapper">
+        <div class="menu-art-strip">
+          <!-- Foguete Pixel Art SVG -->
+          <svg class="floating-sprite" width="54" height="54" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="7" y="1" width="2" height="2" fill="#ff6b6b"/>
+            <rect x="6" y="3" width="4" height="2" fill="#f8f9fa"/>
+            <rect x="5" y="5" width="6" height="5" fill="#e9ecef"/>
+            <rect x="7" y="6" width="2" height="2" fill="#3bc9db"/>
+            <rect x="3" y="8" width="2" height="3" fill="#ffd43b"/>
+            <rect x="11" y="8" width="2" height="3" fill="#ffd43b"/>
+            <rect x="6" y="10" width="4" height="2" fill="#495057"/>
+            <rect x="6" y="12" width="1" height="3" fill="#ff922b"/>
+            <rect x="7" y="12" width="2" height="4" fill="#ffd43b"/>
+            <rect x="9" y="12" width="1" height="3" fill="#ff922b"/>
+          </svg>
+
+          <!-- Planeta com Anéis Pixel Art SVG -->
+          <svg class="floating-sprite delay-1" width="62" height="62" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5" y="3" width="6" height="2" fill="#9775fa"/>
+            <rect x="4" y="5" width="8" height="6" fill="#7950f2"/>
+            <rect x="5" y="6" width="2" height="2" fill="#b197fc"/>
+            <rect x="5" y="11" width="6" height="2" fill="#5f3dc4"/>
+            <rect x="1" y="7" width="3" height="2" fill="#ffd43b"/>
+            <rect x="12" y="7" width="3" height="2" fill="#ffd43b"/>
+            <rect x="3" y="6" width="1" height="1" fill="#ffe066"/>
+            <rect x="12" y="9" width="1" height="1" fill="#ffe066"/>
+          </svg>
+
+          <!-- Astronauta Pixel Art SVG -->
+          <svg class="floating-sprite delay-2" width="54" height="54" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5" y="1" width="6" height="5" fill="#f8f9fa"/>
+            <rect x="6" y="2" width="4" height="3" fill="#22b8cf"/>
+            <rect x="7" y="2" width="1" height="1" fill="#ffffff"/>
+            <rect x="4" y="6" width="8" height="5" fill="#dee2e6"/>
+            <rect x="7" y="7" width="2" height="2" fill="#ffd43b"/>
+            <rect x="2" y="7" width="2" height="3" fill="#f8f9fa"/>
+            <rect x="12" y="7" width="2" height="3" fill="#f8f9fa"/>
+            <rect x="5" y="11" width="2" height="4" fill="#adb5bd"/>
+            <rect x="9" y="11" width="2" height="4" fill="#adb5bd"/>
+            <rect x="4" y="14" width="3" height="1" fill="#ff6b6b"/>
+            <rect x="9" y="14" width="3" height="1" fill="#ff6b6b"/>
+          </svg>
+        </div>
+
+        <h1 class="logo-title">FÍSICA QUEST</h1>
+        <p class="logo-subtitle">A JORNADA PELO UNIVERSO</p>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-go-setup" class="pixel-btn btn-gold">▶ JOGAR</button>
+        <button id="btn-open-howto" class="pixel-btn">? COMO JOGAR</button>
+        <button id="btn-open-about" class="pixel-btn btn-purple">★ SOBRE O JOGO</button>
+        <button id="btn-open-settings" class="pixel-btn">⚙ CONFIGURAÇÕES</button>
+      </div>
+
+      <div class="menu-footer-badge">EDIÇÃO 16-BIT • 30 CASAS • 42 DESAFIOS DE FÍSICA</div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TELA 2: CONFIGURAÇÃO DA PARTIDA
+       ======================================================================= -->
+  <section id="screen-setup" class="screen" aria-label="Configuração da Partida">
+    <div class="pixel-box setup-card">
+      <h2 class="section-title">CONFIGURAR EXPEDIÇÃO</h2>
+
+      <div>
+        <p class="panel-mini-title" style="text-align:center; margin-bottom:10px;">QUANTIDADE DE ASTRONAUTAS</p>
+        <div class="player-count-selector">
+          <button type="button" class="pixel-btn count-btn selected" data-count="2">2 JOGADORES</button>
+          <button type="button" class="pixel-btn count-btn" data-count="3">3 JOGADORES</button>
+          <button type="button" class="pixel-btn count-btn" data-count="4">4 JOGADORES</button>
+        </div>
+      </div>
+
+      <div id="players-config-grid" class="players-grid"></div>
+
+      <div class="setup-actions">
+        <button type="button" id="btn-back-menu-setup" class="pixel-btn btn-red">◀ VOLTAR</button>
+        <button type="button" id="btn-start-match" class="pixel-btn btn-green">INICIAR JORNADA ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TELA 3: TABULEIRO E INTERFACE DA PARTIDA
+       ======================================================================= -->
+  <section id="screen-game" class="screen" aria-label="Tabuleiro da Partida">
+    <div class="game-layout">
+      <!-- Coluna Esquerda: Tabuleiro Serpenteado de 30 Casas -->
+      <div class="pixel-box board-viewport">
+        <div class="board-top-bar">
+          <div class="board-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#1c7ed6;"></i>Física</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#f59f00;"></i>Experimento</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#2b8a3e;"></i>Impulso</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#c92a2a;"></i>Falha</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#7048e8;"></i>Especial</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" id="btn-board-zoom" class="pixel-btn btn-sm" title="Alternar Zoom no Astronauta Atual">🔍 ZOOM: OFF</button>
+          </div>
+        </div>
+
+        <div id="board-canvas-area" class="board-canvas-area">
+          <svg id="board-svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-label="Tabuleiro Espacial de 30 Casas">
+            <defs>
+              <filter id="glow-gold" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="board-backdrop-layer"></g>
+            <g id="board-path-layer"></g>
+            <g id="board-tiles-layer"></g>
+            <g id="board-pawns-layer"></g>
+          </svg>
+        </div>
+
+        <div id="board-scanner-bar" class="pixel-box-dark board-scanner-bar">
+          <span id="scanner-badge" class="scanner-badge">SCANNER</span>
+          <span id="scanner-info">Passe o mouse ou toque em qualquer casa para inspecionar sua função cósmica.</span>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Controles, Dado, Placar e Histórico -->
+      <aside class="game-sidebar">
+        <div class="sidebar-top-actions">
+          <button type="button" id="btn-game-menu" class="pixel-btn btn-sm">☰ MENU</button>
+          <button type="button" id="btn-game-restart" class="pixel-btn btn-sm btn-red">↻ REINICIAR</button>
+        </div>
+
+        <!-- Painel do Jogador Atual -->
+        <div class="pixel-box turn-banner">
+          <span class="turn-label">TURNO ATUAL</span>
+          <div id="current-turn-name" class="turn-player-name">ASTRONAUTA 1</div>
+          <div class="turn-meta-row">
+            <span id="current-turn-pos">Casa 1 / 30 • Base de Lançamento</span>
+            <span id="current-turn-combo" class="combo-pill" style="display:none;">COMBO x2</span>
+          </div>
+        </div>
+
+        <!-- Dado Virtual -->
+        <div class="pixel-box dice-panel">
+          <div class="dice-stage">
+            <div id="dice-box" class="dice-box" title="Clique para lançar o dado" role="button" tabindex="0" aria-label="Dado de 6 lados">
+              <span class="dice-pip" data-pip="0"></span>
+              <span class="dice-pip" data-pip="1"></span>
+              <span class="dice-pip" data-pip="2"></span>
+              <span class="dice-pip" data-pip="3"></span>
+              <span class="dice-pip" data-pip="4"></span>
+              <span class="dice-pip" data-pip="5"></span>
+              <span class="dice-pip" data-pip="6"></span>
+              <span class="dice-pip" data-pip="7"></span>
+              <span class="dice-pip" data-pip="8"></span>
+            </div>
+            <div class="dice-readout">
+              <div id="dice-result-label" class="dice-num-text">DADO PRONTO</div>
+              <div id="dice-hint-label" class="dice-hint-text">Role o dado para avançar pelo universo.</div>
+            </div>
+          </div>
+          <button type="button" id="btn-roll-dice" class="pixel-btn btn-gold" style="width:100%;">🎲 ROLAR DADO</button>
+        </div>
+
+        <!-- Placar e Cartas Cósmicas -->
+        <div class="pixel-box scoreboard-panel">
+          <div class="panel-mini-title">TRIPULAÇÃO & PONTOS</div>
+          <div id="scoreboard-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <!-- Histórico das Últimas Jogadas -->
+        <div class="pixel-box log-panel">
+          <div class="panel-mini-title">DIÁRIO DE BORDO</div>
+          <div id="game-log-list" class="log-list"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       JANELA MODAL: CARTA DE DESAFIO / EXPERIMENTO / EVENTO
+       ======================================================================= -->
+  <div id="modal-challenge" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div id="card-modal-box" class="card-modal type-blue">
+      <div class="card-header">
+        <span id="card-type-tag" class="card-type-tag tag-blue">DESAFIO DE FÍSICA</span>
+        <span id="card-topic-badge" class="card-topic-badge">TÓPICO</span>
+      </div>
+      <h3 id="card-modal-title" style="font-family:var(--pixel-font); font-size:0.78rem; color:#91a7ff;">EXPLORADOR</h3>
+      <div id="card-question-text" class="card-question-text">Carregando desafio...</div>
+      <div id="card-options-list" class="options-list"></div>
+      <div id="card-feedback-box" class="feedback-box">
+        <div id="card-feedback-title" class="feedback-title">RESULTADO</div>
+        <div id="card-feedback-desc"></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+        <button type="button" id="btn-card-continue" class="pixel-btn btn-green" style="display:none;">CONTINUAR ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAIS SECUNDÁRIOS: COMO JOGAR, SOBRE O JOGO, CONFIGURAÇÕES
+       ======================================================================= -->
+  <div id="modal-howto" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="pixel-box info-modal-card">
+      <h2 class="section-title">COMO JOGAR</h2>
+      <div class="info-list">
+        <p class="info-text">1. Escolha de 2 a 4 jogadores, defina nomes e cores dos peões e inicie a expedição da <strong>Base de Lançamento (Casa 1)</strong> até a <strong>Estação Final (Casa 30)</strong>.</p>
+        <p class="info-text">2. Na sua vez, clique em <strong>ROLAR DADO</strong> (ou clique no próprio dado) para mover seu astronauta casa por casa.</p>
+        <p class="info-text">3. Cada tipo de casa ativa um evento especial:</p>
+        <p><strong style="color:#4dabf7;">■ AZUL — DESAFIO DE FÍSICA:</strong> Responda a uma questão de múltipla escolha para ganhar pontos (+100 pts e +20 pts bônus por combo).</p>
+        <p><strong style="color:#ffd43b;">■ AMARELO — EXPERIMENTO:</strong> Resolva um desafio prático de fenômenos físicos; se acertar, ganha pontos e recebe uma <strong>Carta Cósmica</strong> aleatória!</p>
+        <p><strong style="color:#51cf66;">■ VERDE — IMPULSO:</strong> Avança casas extras com propulsão cósmica e ganha +60 pontos.</p>
+        <p><strong style="color:#ff6b6b;">■ VERMELHO — FALHA FÍSICA:</strong> Recua casas ou perde a próxima rodada (a menos que tenha um <em>Escudo Gravitacional</em>).</p>
+        <p><strong style="color:#b197fc;">■ ROXO — DESAFIO ESPECIAL:</strong> Pergunta avançada valendo +180 pontos (ou consequência maior se errar).</p>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="pixel-btn btn-gold close-info-modal" data-target="modal-howto">ENTENDI</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-about" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="pixel-box info-modal-card">
+      <h2 class="section-title">SOBRE O JOGO</h2>
+      <p class="info-text">
+        <strong>FÍSICA QUEST — A JORNADA PELO UNIVERSO</strong> é um jogo de tabuleiro digital 16-bit desenvolvido para tornar o estudo de Física dinâmico, competitivo e divertido.
+      </p>
+      <p class="info-text">
+        Os desafios abordam <strong>MRU e MRUV</strong>, <strong>velocidade média</strong>, <strong>aceleração</strong>, <strong>Leis de Newton</strong>, <strong>gravidade</strong>, <strong>energia cinética e potencial</strong>, <strong>força e movimento</strong> e <strong>transformações de energia</strong>.
+      </p>
+      <p class="info-text" style="color:#91a7ff;">
+        Desenvolvido em HTML5, CSS3 e JavaScript puro, sem necessidade de servidor ou banco de dados.
+      </p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="pixel-btn btn-purple close-info-modal" data-target="modal-about">FECHAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="pixel-box info-modal-card">
+      <h2 class="section-title">CONFIGURAÇÕES</h2>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-family:var(--pixel-font); font-size:0.65rem; color:#ffd43b;">EFEITOS SONOROS 16-BIT</div>
+          <div style="color:#adb5bd;">Sons sintetizados no navegador ao rolar dado, mover e responder.</div>
+        </div>
+        <button type="button" id="btn-toggle-sound" class="pixel-btn btn-sm btn-green">LIGADO</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-family:var(--pixel-font); font-size:0.65rem; color:#ffd43b;">SCANLINES DE MONITOR CRT</div>
+          <div style="color:#adb5bd;">Efeito clássico de linhas horizontais de televisão retrô.</div>
+        </div>
+        <button type="button" id="btn-toggle-crt" class="pixel-btn btn-sm btn-green">LIGADO</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-family:var(--pixel-font); font-size:0.65rem; color:#ffd43b;">VELOCIDADE DE MOVIMENTO</div>
+          <div style="color:#adb5bd;">Escolha entre velocidade normal ou turbo entre as casas.</div>
+        </div>
+        <button type="button" id="btn-toggle-speed" class="pixel-btn btn-sm">NORMAL</button>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="pixel-btn btn-gold close-info-modal" data-target="modal-settings">SALVAR E FECHAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TELA 4: TELA DE VITÓRIA
+       ======================================================================= -->
+  <section id="screen-victory" class="screen" aria-label="Tela de Vitória">
+    <div class="pixel-box victory-card">
+      <svg class="floating-sprite" width="72" height="72" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="4" y="2" width="8" height="2" fill="#ffd43b"/>
+        <rect x="2" y="4" width="12" height="4" fill="#fcc419"/>
+        <rect x="4" y="8" width="8" height="2" fill="#f59f00"/>
+        <rect x="7" y="10" width="2" height="3" fill="#ffd43b"/>
+        <rect x="4" y="13" width="8" height="2" fill="#ffe066"/>
+        <rect x="6" y="4" width="2" height="2" fill="#fff9db"/>
+      </svg>
+
+      <h2 class="victory-banner">PARABÉNS, EXPLORADOR!</h2>
+      <div id="victory-winner-name" class="winner-highlight">VENCEDOR: ASTRONAUTA 1</div>
+      <div id="victory-winner-score" style="font-family:var(--pixel-font); font-size:0.72rem; color:#74c0fc;">PONTUAÇÃO FINAL: 0 PTS</div>
+
+      <div id="victory-podium-list" class="podium-list"></div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+        <button type="button" id="btn-play-again" class="pixel-btn btn-green">↻ JOGAR NOVAMENTE</button>
+        <button type="button" id="btn-victory-menu" class="pixel-btn">⌂ VOLTAR AO MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =======================================================================
+       MÓDULO 1: ÁUDIO 16-BIT SINTETIZADO (WEB AUDIO API SEM ARQUIVOS EXTERNOS)
+       ======================================================================= */
+    class RetroAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      unlock() {
+        if (!this.enabled) return;
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (_) {}
+      }
+
+      playTone(freq, duration = 0.09, type = 'square', volume = 0.07, delay = 0) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.01);
+        } catch (_) {}
+      }
+
+      click() {
+        this.playTone(520, 0.05, 'square', 0.05);
+      }
+
+      diceTick() {
+        this.playTone(260 + Math.random() * 240, 0.045, 'square', 0.045);
+      }
+
+      step(stepIndex = 0) {
+        const scale = [330, 392, 440, 523, 587, 659];
+        this.playTone(scale[stepIndex % scale.length], 0.065, 'square', 0.05);
+      }
+
+      correct() {
+        this.playTone(523.25, 0.09, 'square', 0.07, 0);
+        this.playTone(659.25, 0.09, 'square', 0.07, 0.09);
+        this.playTone(783.99, 0.16, 'square', 0.08, 0.18);
+      }
+
+      wrong() {
+        this.playTone(220, 0.14, 'sawtooth', 0.07, 0);
+        this.playTone(155, 0.22, 'sawtooth', 0.07, 0.13);
+      }
+
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 0.13, 'square', 0.08, idx * 0.12);
+        });
+      }
+    }
+
+    /* =======================================================================
+       MÓDULO 2: FUNDO ESPACIAL PARALLAX & SISTEMA DE PARTÍCULAS 16-BIT
+       ======================================================================= */
+    class SpaceAndFXRenderer {
+      constructor(bgCanvas, fxCanvas) {
+        this.bgCanvas = bgCanvas;
+        this.bgCtx = bgCanvas.getContext('2d');
+        this.fxCanvas = fxCanvas;
+        this.fxCtx = fxCanvas.getContext('2d');
+        this.width = 0;
+        this.height = 0;
+        this.stars = [];
+        this.particles = [];
+        this.shootingStar = null;
+        this.time = 0;
+        this.resize();
+        this.initStars();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+
+        this.bgCanvas.width = Math.floor(this.width * dpr);
+        this.bgCanvas.height = Math.floor(this.height * dpr);
+        this.bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        this.fxCanvas.width = Math.floor(this.width * dpr);
+        this.fxCanvas.height = Math.floor(this.height * dpr);
+        this.fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      initStars() {
+        this.stars = [];
+        const count = 95;
+        const palette = ['#ffffff', '#a5d8ff', '#ffe066', '#d0bfff'];
+        for (let i = 0; i < count; i++) {
+          this.stars.push({
+            x: Math.random() * 1920,
+            y: Math.random() * 1080,
+            size: Math.random() < 0.25 ? 3 : 2,
+            speed: 0.12 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      spawnBurst(x, y, colors = ['#ffd43b', '#4dabf7', '#51cf66', '#ff6b6b'], count = 24) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = 1.6 + Math.random() * 4.2;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: Math.random() < 0.5 ? 5 : 7,
+            color: colors[i % colors.length],
+            life: 1,
+            decay: 0.018 + Math.random() * 0.02,
+            gravity: 0.08
+          });
+        }
+      }
+
+      spawnConfetti(count = 75) {
+        const colors = ['#ffd43b', '#3bc9db', '#51cf66', '#ff6b6b', '#b197fc', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: Math.random() * this.width,
+            y: -15 - Math.random() * 180,
+            vx: (Math.random() - 0.5) * 3.2,
+            vy: 1.8 + Math.random() * 3.4,
+            size: 6 + (i % 2) * 3,
+            color: colors[i % colors.length],
+            life: 1.4,
+            decay: 0.005 + Math.random() * 0.005,
+            gravity: 0.02
+          });
+        }
+      }
+
+      drawPixelPlanet(ctx, cx, cy, radius, mainColor, shadeColor, ringColor = null) {
+        const step = 4;
+        for (let y = -radius; y <= radius; y += step) {
+          for (let x = -radius; x <= radius; x += step) {
+            const dist = Math.hypot(x, y);
+            if (dist <= radius) {
+              const isShadow = x + y > radius * 0.45;
+              const isHighlight = x < -radius * 0.35 && y < -radius * 0.35;
+              ctx.fillStyle = isHighlight ? '#ffffff' : (isShadow ? shadeColor : mainColor);
+              ctx.fillRect(Math.round(cx + x), Math.round(cy + y), step, step);
+            }
+          }
+        }
+        if (ringColor) {
+          ctx.fillStyle = ringColor;
+          for (let rx = -radius * 1.65; rx <= radius * 1.65; rx += step) {
+            const ry = Math.sin((rx / (radius * 1.65)) * Math.PI) * (radius * 0.24);
+            if (Math.abs(rx) > radius * 0.85) {
+              ctx.fillRect(Math.round(cx + rx), Math.round(cy + ry), step, step);
+            }
+          }
+        }
+      }
+
+      updateAndRender() {
+        this.time += 0.025;
+        const ctx = this.bgCtx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        // Gradiente espacial profundo
+        const grad = ctx.createLinearGradient(0, 0, 0, this.height);
+        grad.addColorStop(0, '#040714');
+        grad.addColorStop(0.55, '#091129');
+        grad.addColorStop(1, '#050816');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        // Nebulosas pixeladas suaves
+        ctx.save();
+        ctx.globalAlpha = 0.14;
+        ctx.fillStyle = '#5f3dc4';
+        ctx.beginPath();
+        ctx.arc(this.width * 0.18, this.height * 0.25, Math.min(this.width, this.height) * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1864ab';
+        ctx.beginPath();
+        ctx.arc(this.width * 0.82, this.height * 0.72, Math.min(this.width, this.height) * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Estrelas cintilantes
+        for (const s of this.stars) {
+          s.x -= s.speed;
+          if (s.x < -10) {
+            s.x = this.width + 10;
+            s.y = Math.random() * this.height;
+          }
+          const blink = 0.45 + 0.55 * Math.sin(this.time * 2.2 + s.phase);
+          ctx.globalAlpha = blink;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+        }
+        ctx.globalAlpha = 1;
+
+        // Planetas decorativos
+        const p1x = this.width * 0.11;
+        const p1y = this.height * 0.18 + Math.sin(this.time * 0.7) * 6;
+        this.drawPixelPlanet(ctx, p1x, p1y, 22, '#f59f00', '#b45309', '#ffe066');
+
+        const p2x = this.width * 0.9;
+        const p2y = this.height * 0.22 + Math.cos(this.time * 0.6) * 7;
+        this.drawPixelPlanet(ctx, p2x, p2y, 18, '#3bc9db', '#1864ab');
+
+        // Estrela cadente ocasional
+        if (!this.shootingStar && Math.random() < 0.004) {
+          this.shootingStar = {
+            x: Math.random() * this.width * 0.7 + this.width * 0.2,
+            y: Math.random() * this.height * 0.35,
+            vx: -7.5,
+            vy: 3.4,
+            life: 32
+          };
+        }
+
+        if (this.shootingStar) {
+          const st = this.shootingStar;
+          ctx.fillStyle = '#fff3bf';
+          for (let i = 0; i < 6; i++) {
+            ctx.globalAlpha = 1 - i * 0.15;
+            ctx.fillRect(Math.round(st.x - st.vx * i * 0.65), Math.round(st.y - st.vy * i * 0.65), 4, 4);
+          }
+          ctx.globalAlpha = 1;
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 1;
+          if (st.life <= 0) this.shootingStar = null;
+        }
+
+        // Partículas em primeiro plano
+        const fctx = this.fxCtx;
+        fctx.clearRect(0, 0, this.width, this.height);
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+          fctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          fctx.fillStyle = p.color;
+          fctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        }
+        fctx.globalAlpha = 1;
+      }
+    }
+
+    /* =======================================================================
+       MÓDULO 3: BANCO DE 42 QUESTÕES DE FÍSICA & EXPERIMENTOS + CARTAS CÓSMICAS
+       ======================================================================= */
+    const PHYSICS_QUESTIONS = [
+      // MRU & Velocidade Média
+      {
+        type: 'blue',
+        topic: 'VELOCIDADE MÉDIA',
+        question: 'Um rover percorre 120 km em 2 horas em linha reta. Qual foi sua velocidade média?',
+        options: ['40 km/h', '60 km/h', '120 km/h', '240 km/h'],
+        answer: 1,
+        explanation: 'Velocidade média é v = Δs / Δt = 120 km / 2 h = 60 km/h.'
+      },
+      {
+        type: 'blue',
+        topic: 'MRU',
+        question: 'No Movimento Retilíneo Uniforme (MRU), o que caracteriza a velocidade de um corpo?',
+        options: ['Aumenta sempre', 'Diminui sempre', 'Permanece constante', 'É sempre zero'],
+        answer: 2,
+        explanation: 'No MRU, o móvel percorre espaços iguais em intervalos de tempo iguais, logo a velocidade é constante.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: TRILHO DE AR',
+        question: 'Em um trilho de ar sem atrito, um carrinho se move 1,5 m a cada 0,5 s. Qual é sua velocidade?',
+        options: ['0,75 m/s', '1,0 m/s', '3,0 m/s', '5,0 m/s'],
+        answer: 2,
+        explanation: 'v = Δs / Δt = 1,5 m / 0,5 s = 3,0 m/s.'
+      },
+      {
+        type: 'blue',
+        topic: 'VELOCIDADE MÉDIA',
+        question: 'Uma sonda espacial viaja 900 km em 15 minutos. Qual é essa velocidade em km/h?',
+        options: ['60 km/h', '1.800 km/h', '3.600 km/h', '13.500 km/h'],
+        answer: 2,
+        explanation: '15 minutos correspondem a 0,25 h. Assim, v = 900 / 0,25 = 3.600 km/h.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: CRONÔMETRO',
+        question: 'Ao cronometrar dois pulsos de laser a 300 m de distância em 1 microssegundo (10⁻⁶ s), o que se observa?',
+        options: ['Velocidade muito alta', 'Repouso absoluto', 'Aceleração negativa', 'Queda livre'],
+        answer: 0,
+        explanation: 'Dividir uma distância mensurável por um intervalo de tempo minúsculo revela uma velocidade muito elevada.'
+      },
+      {
+        type: 'blue',
+        topic: 'MRU',
+        question: 'Se um foguete em MRU mantém velocidade de 12 km/s por 10 segundos, que distância percorre?',
+        options: ['12 km', '22 km', '120 km', '1.200 km'],
+        answer: 2,
+        explanation: 'Δs = v · Δt = 12 km/s · 10 s = 120 km.'
+      },
+
+      // MRUV & Aceleração
+      {
+        type: 'blue',
+        topic: 'ACELERAÇÃO',
+        question: 'Um veículo sai do repouso e atinge 20 m/s em 4 segundos de forma uniforme. Qual é sua aceleração?',
+        options: ['2 m/s²', '5 m/s²', '16 m/s²', '80 m/s²'],
+        answer: 1,
+        explanation: 'a = Δv / Δt = (20 - 0) / 4 = 5 m/s².'
+      },
+      {
+        type: 'blue',
+        topic: 'MRUV',
+        question: 'No Movimento Retilíneo Uniformemente Variado (MRUV), qual grandeza permanece constante?',
+        options: ['A posição', 'A aceleração', 'A força resultante nula', 'A energia potencial'],
+        answer: 1,
+        explanation: 'No MRUV, a aceleração escalar é constante e diferente de zero.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: RAMPA INCLINADA',
+        question: 'Uma esfera desce uma rampa inclinada ganhando 3 m/s de velocidade a cada segundo. Isso indica:',
+        options: ['MRU', 'MRUV acelerado', 'MRUV retardado', 'Equilíbrio estático'],
+        answer: 1,
+        explanation: 'A velocidade aumenta uniformemente a cada segundo, caracterizando MRUV acelerado com a = 3 m/s².'
+      },
+      {
+        type: 'blue',
+        topic: 'ACELERAÇÃO',
+        question: 'Um carro freia reduzindo sua velocidade de 30 m/s para 10 m/s em 5 s. Qual é a aceleração média?',
+        options: ['-4 m/s²', '+4 m/s²', '-20 m/s²', '2 m/s²'],
+        answer: 0,
+        explanation: 'a = (10 - 30) / 5 = -20 / 5 = -4 m/s² (sinal negativo indica frenagem).'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO MRUV',
+        question: 'Um foguete parte do repouso com aceleração constante de 8 m/s². Qual velocidade atinge após 6 segundos?',
+        options: ['14 m/s', '24 m/s', '48 m/s', '64 m/s'],
+        answer: 2,
+        explanation: 'v = v₀ + a · t = 0 + 8 · 6 = 48 m/s.'
+      },
+
+      // Leis de Newton & Força e Movimento
+      {
+        type: 'blue',
+        topic: '1ª LEI DE NEWTON',
+        question: 'A 1ª Lei de Newton, também chamada de Princípio da Inércia, afirma que um corpo tende a:',
+        options: [
+          'Parar sempre após 5 segundos',
+          'Manter seu estado de repouso ou MRU sem força resultante',
+          'Acelerar mesmo sem forças',
+          'Seguir apenas trajetórias circulares'
+        ],
+        answer: 1,
+        explanation: 'Na ausência de força resultante externa, um corpo em repouso permanece em repouso e em movimento mantém MRU.'
+      },
+      {
+        type: 'blue',
+        topic: '2ª LEI DE NEWTON',
+        question: 'Qual é a força resultante sobre um bloco de 4 kg que adquire aceleração de 3 m/s²?',
+        options: ['1,33 N', '7 N', '12 N', '24 N'],
+        answer: 2,
+        explanation: 'Pela 2ª Lei de Newton, F = m · a = 4 kg · 3 m/s² = 12 N.'
+      },
+      {
+        type: 'blue',
+        topic: '3ª LEI DE NEWTON',
+        question: 'Quando um astronauta empurra uma cápsula no espaço, a cápsula exerce sobre ele uma força:',
+        options: [
+          'Menor e no mesmo sentido',
+          'Igual em módulo, mesma direção e sentido oposto',
+          'Nula por falta de ar',
+          'Maior apenas se a cápsula for pesada'
+        ],
+        answer: 1,
+        explanation: 'Pela 3ª Lei de Newton (ação e reação), as forças têm mesma intensidade e direção, mas sentidos opostos.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: DINAMÔMETRO',
+        question: 'Se aplicarmos o dobro da força resultante sobre o mesmo carrinho (massa constante), sua aceleração:',
+        options: ['Cai pela metade', 'Dobra', 'Permanece igual', 'Torna-se zero'],
+        answer: 1,
+        explanation: 'Como F = m · a e m é constante, a aceleração é diretamente proporcional à força (dobra).'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: FOGUETE DE ÁGUA',
+        question: 'Um foguete de garrafa PET sobe quando a água e o ar são expelidos para baixo. Qual princípio explica a subida?',
+        options: ['Ação e reação (3ª Lei)', 'Refração da luz', 'Dilatação térmica', 'Indução magnética'],
+        answer: 0,
+        explanation: 'O foguete empurra a massa para baixo e recebe reação para cima.'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO DE NEWTON',
+        question: 'Uma força de 30 N atua sobre um corpo de 6 kg. Se a massa dobrar mantendo os 30 N, a nova aceleração será:',
+        options: ['10 m/s²', '5 m/s²', '2,5 m/s²', '2 m/s²'],
+        answer: 2,
+        explanation: 'Com 6 kg, a = 30/6 = 5 m/s². Dobrando a massa para 12 kg, a = 30/12 = 2,5 m/s².'
+      },
+      {
+        type: 'blue',
+        topic: 'FORÇA E MOVIMENTO',
+        question: 'O que acontece quando as forças que puxam uma caixa para a esquerda e para a direita têm o mesmo módulo?',
+        options: [
+          'A força resultante é nula',
+          'A caixa acelera para a direita',
+          'A massa da caixa aumenta',
+          'Surge gravidade artificial'
+        ],
+        answer: 0,
+        explanation: 'Forças opostas de mesma intensidade se cancelam, deixando a força resultante igual a zero.'
+      },
+
+      // Gravidade
+      {
+        type: 'blue',
+        topic: 'GRAVITAÇÃO',
+        question: 'O que mantém os planetas em órbita ao redor do Sol?',
+        options: ['Magnetismo do vácuo', 'Força gravitacional', 'Pressão atmosférica', 'Resistência do ar'],
+        answer: 1,
+        explanation: 'A atração gravitacional entre o Sol e os planetas fornece a força que mantém as órbitas.'
+      },
+      {
+        type: 'blue',
+        topic: 'MASSA X PESO',
+        question: 'Um astronauta viaja da Terra para a Lua (onde a gravidade é menor). O que acontece com sua MASSA e seu PESO?',
+        options: [
+          'Ambos diminuem',
+          'A massa não muda e o peso diminui',
+          'A massa diminui e o peso não muda',
+          'Ambos aumentam'
+        ],
+        answer: 1,
+        explanation: 'Massa mede quantidade de matéria (constante); peso é P = m · g e diminui onde g é menor.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: QUEDA NO VÁCUO',
+        question: 'No vácuo, uma pena e uma esfera de chumbo são soltas da mesma altura. Qual chega primeiro ao solo?',
+        options: ['A esfera de chumbo', 'A pena', 'Chegam juntas', 'Nenhuma cai'],
+        answer: 2,
+        explanation: 'Sem resistência do ar, todos os corpos em queda livre têm a mesma aceleração gravitacional.'
+      },
+      {
+        type: 'blue',
+        topic: 'GRAVIDADE',
+        question: 'Considerando g ≈ 10 m/s², qual é o peso de um robô de 15 kg na superfície da Terra?',
+        options: ['1,5 N', '15 N', '25 N', '150 N'],
+        answer: 3,
+        explanation: 'Peso P = m · g = 15 kg · 10 m/s² = 150 N.'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO GRAVITACIONAL',
+        question: 'Se a distância entre dois corpos celestes dobrar, como fica a força gravitacional entre eles?',
+        options: ['Dobra', 'Fica 4 vezes menor', 'Fica 2 vezes menor', 'Quadruplica'],
+        answer: 1,
+        explanation: 'Pela Lei da Gravitação Universal, a força é inversamente proporcional ao quadrado da distância (1/2² = 1/4).'
+      },
+
+      // Energia Cinética, Potencial e Transformações de Energia
+      {
+        type: 'blue',
+        topic: 'ENERGIA CINÉTICA',
+        question: 'A energia cinética de um corpo em movimento depende diretamente de:',
+        options: [
+          'Apenas da cor do corpo',
+          'Massa e velocidade ao quadrado',
+          'Temperatura e pressão',
+          'Altura e densidade do fluido'
+        ],
+        answer: 1,
+        explanation: 'Energia cinética é Ec = (m · v²) / 2, dependendo da massa e do quadrado da velocidade.'
+      },
+      {
+        type: 'blue',
+        topic: 'ENERGIA POTENCIAL',
+        question: 'Um satélite ou objeto elevado a uma altura h em relação ao solo possui principalmente:',
+        options: [
+          'Energia potencial gravitacional',
+          'Energia térmica apenas',
+          'Energia sonora',
+          'Zero energia mecânica'
+        ],
+        answer: 0,
+        explanation: 'A energia potencial gravitacional depende da posição em altura: Epg = m · g · h.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: PÊNDULO',
+        question: 'No ponto mais alto da oscilação de um pêndulo simples (instante de inversão), o que ocorre?',
+        options: [
+          'Energia cinética é máxima',
+          'Energia potencial é máxima e velocidade é nula',
+          'A massa zera',
+          'Não há gravidade'
+        ],
+        answer: 1,
+        explanation: 'No ponto mais alto, a altura é máxima (Epg máxima) e o pêndulo para momentaneamente antes de voltar.'
+      },
+      {
+        type: 'blue',
+        topic: 'TRANSFORMAÇÕES DE ENERGIA',
+        question: 'Em um painel solar em órbita, ocorre qual transformação principal de energia?',
+        options: [
+          'Luminosa em elétrica',
+          'Térmica em nuclear',
+          'Sonora em mecânica',
+          'Elástica em gravitacional'
+        ],
+        answer: 0,
+        explanation: 'Células fotovoltaicas convertem energia luminosa da luz solar em energia elétrica.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: MOLA COMPRIMIDA',
+        question: 'Ao comprimir uma mola e soltar um carrinho, qual transformação de energia acontece?',
+        options: [
+          'Energia potencial elástica em cinética',
+          'Energia química em gravitacional',
+          'Energia elétrica em magnética',
+          'Energia nuclear em térmica'
+        ],
+        answer: 0,
+        explanation: 'A energia armazenada na deformação da mola impulsiona o carrinho, virando energia cinética.'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO DE ENERGIA',
+        question: 'Um corpo de 2 kg atinge velocidade de 4 m/s. Qual é sua energia cinética?',
+        options: ['8 J', '16 J', '32 J', '4 J'],
+        answer: 1,
+        explanation: 'Ec = (m · v²) / 2 = (2 · 4²) / 2 = (2 · 16) / 2 = 16 Joules.'
+      },
+      {
+        type: 'blue',
+        topic: 'CONSERVAÇÃO DE ENERGIA',
+        question: 'Pelo Princípio da Conservação da Energia, a energia total de um sistema isolado:',
+        options: [
+          'É criada do nada constantemente',
+          'Pode se transformar, mas não é criada nem destruída',
+          'Sempre vira calor instantaneamente',
+          'Desaparece no vácuo'
+        ],
+        answer: 1,
+        explanation: 'A energia se transforma de uma forma para outra, conservando-se em um sistema isolado.'
+      },
+      {
+        type: 'blue',
+        topic: 'TRANSFORMAÇÕES DE ENERGIA',
+        question: 'Em um motor elétrico de uma sonda, ocorre principalmente a transformação de:',
+        options: [
+          'Energia elétrica em energia mecânica',
+          'Energia luminosa em química',
+          'Energia potencial em massa',
+          'Som em gravidade'
+        ],
+        answer: 0,
+        explanation: 'Motores elétricos convertem energia elétrica em movimento (energia mecânica).'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO ENERGIA POTENCIAL',
+        question: 'Qual a energia potencial gravitacional de um pacote de 5 kg a 6 m de altura (g = 10 m/s²)?',
+        options: ['30 J', '110 J', '300 J', '600 J'],
+        answer: 2,
+        explanation: 'Epg = m · g · h = 5 · 10 · 6 = 300 Joules.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: ATRITO E CALOR',
+        question: 'Esfregando as mãos rapidamente uma na outra, parte da energia mecânica vira:',
+        options: ['Energia térmica', 'Energia gravitacional', 'Energia nuclear', 'Ondas de rádio'],
+        answer: 0,
+        explanation: 'O atrito dissipa energia mecânica aumentando a temperatura (energia térmica).'
+      },
+      {
+        type: 'blue',
+        topic: 'FORÇA E MOVIMENTO',
+        question: 'Qual grandeza mede a tendência de um corpo resistir a mudanças em seu estado de movimento?',
+        options: ['Velocidade', 'Inércia (massa)', 'Pressão', 'Frequência'],
+        answer: 1,
+        explanation: 'A inércia está associada à massa do corpo: quanto maior a massa, maior a resistência à aceleração.'
+      },
+      {
+        type: 'blue',
+        topic: 'VELOCIDADE MÉDIA',
+        question: 'Se um ônibus espacial percorre 450 km em 1,5 hora, qual é sua velocidade média?',
+        options: ['200 km/h', '300 km/h', '450 km/h', '675 km/h'],
+        answer: 1,
+        explanation: 'v = 450 km / 1,5 h = 300 km/h.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: ALAVANCA',
+        question: 'Ao usar uma alavanca mais longa para levantar uma carga pesada, o que se obtém?',
+        options: [
+          'Menor esforço para a mesma força resistente',
+          'Mais gravidade na carga',
+          'Redução da massa da carga',
+          'Ausência de ponto de apoio'
+        ],
+        answer: 0,
+        explanation: 'A alavanca multiplica a força aplicada conforme os braços em relação ao ponto de apoio.'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO CINEMÁTICA',
+        question: 'Um móvel varia sua velocidade de 5 m/s para 25 m/s em 4 segundos. Qual sua aceleração média?',
+        options: ['5 m/s²', '6,25 m/s²', '7,5 m/s²', '20 m/s²'],
+        answer: 0,
+        explanation: 'a = (25 - 5) / 4 = 20 / 4 = 5 m/s².'
+      },
+      {
+        type: 'blue',
+        topic: 'TRANSFORMAÇÕES DE ENERGIA',
+        question: 'Em uma usina hidrelétrica, a água represada no alto possui energia potencial que se converte em:',
+        options: [
+          'Energia cinética na queda e depois elétrica',
+          'Energia nuclear apenas',
+          'Energia magnética estática',
+          'Energia luminosa direta'
+        ],
+        answer: 0,
+        explanation: 'A água caindo ganha energia cinética e aciona turbinas/geradores para produzir energia elétrica.'
+      },
+      {
+        type: 'yellow',
+        topic: 'EXPERIMENTO: POLIAS',
+        question: 'Um sistema de polias móveis auxilia principalmente a:',
+        options: [
+          'Reduzir a força necessária para erguer uma carga',
+          'Aumentar a massa do objeto',
+          'Criar vácuo ao redor da corda',
+          'Eliminar a ação da gravidade'
+        ],
+        answer: 0,
+        explanation: 'Polias móveis dividem o peso entre os ramos da corda, reduzindo a força exigida.'
+      },
+      {
+        type: 'blue',
+        topic: 'GRAVIDADE',
+        question: 'Por que os astronautas parecem flutuar dentro de uma estação espacial em órbita?',
+        options: [
+          'Porque a gravidade lá é zero',
+          'Porque estão em queda livre contínua junto com a estação',
+          'Porque não têm massa no espaço',
+          'Porque o ar é mais leve'
+        ],
+        answer: 1,
+        explanation: 'Na órbita, a gravidade ainda existe, mas estação e astronautas caem juntos em torno da Terra em órbita.'
+      },
+      {
+        type: 'purple',
+        topic: 'DESAFIO NEWTON & ENERGIA',
+        question: 'Se a velocidade de um veículo em movimento dobra (2v), sua energia cinética torna-se:',
+        options: ['2 vezes maior', '4 vezes maior', '8 vezes maior', 'Igual'],
+        answer: 1,
+        explanation: 'Como Ec depende de v², dobrar a velocidade multiplica a energia cinética por 2² = 4.'
+      },
+      {
+        type: 'blue',
+        topic: 'MRU & GRÁFICOS',
+        question: 'Em um gráfico de posição (s) por tempo (t) de um MRU com velocidade positiva, a linha é:',
+        options: [
+          'Uma reta inclinada ascendente',
+          'Um círculo fechado',
+          'Uma linha tracejada aleatória',
+          'Sempre decrescente até zero'
+        ],
+        answer: 0,
+        explanation: 'No MRU, a posição varia linearmente com o tempo, gerando uma reta inclinada.'
+      }
+    ];
+
+    const COSMIC_CARDS = [
+      {
+        id: 'shield',
+        name: 'Escudo Gravitacional',
+        desc: 'Protege automaticamente contra 1 Falha Física (recuo ou perda de turno).'
+      },
+      {
+        id: 'boost',
+        name: 'Propulsão Extra',
+        desc: 'Avança +2 casas imediatamente ao ativar e ganha +70 pontos.'
+      },
+      {
+        id: 'points',
+        name: 'Supercarga Quântica',
+        desc: 'Ganha +140 pontos imediatos para sua tripulação.'
+      },
+      {
+        id: 'warp',
+        name: 'Salto de Dobra',
+        desc: 'Avança +3 casas com impulso espacial e ganha +90 pontos.'
+      }
+    ];
+
+    const PLAYER_COLORS = [
+      { name: 'Azul Estelar', hex: '#339af0' },
+      { name: 'Vermelho Solar', hex: '#ff6b6b' },
+      { name: 'Verde Nebulosa', hex: '#51cf66' },
+      { name: 'Amarelo Cometa', hex: '#ffd43b' },
+      { name: 'Roxo Pulsar', hex: '#b197fc' },
+      { name: 'Ciano Quasar', hex: '#3bc9db' }
+    ];
+
+    /* =======================================================================
+       MÓDULO 4: CONFIGURAÇÃO DAS 30 CASAS DO TABULEIRO SERPENTEADO
+       ======================================================================= */
+    function buildBoardTiles() {
+      const tiles = [];
+      const cols = 6;
+      const rows = 5;
+      const startX = 125;
+      const endX = 875;
+      // Começa em CIMA (y = 95) e serpenteia descendo até a Estação Final embaixo (y = 535)
+      const topY = 95;
+      const bottomY = 535;
+      const stepX = (endX - startX) / (cols - 1);
+      const stepY = (bottomY - topY) / (rows - 1);
+
+      const typeCycle = ['blue', 'yellow', 'green', 'blue', 'red', 'purple'];
+
+      for (let i = 0; i < 30; i++) {
+        const rowFromTop = Math.floor(i / cols);
+        const colInRow = i % cols;
+        // Linha par (0, 2, 4): esquerda -> direita; Linha ímpar (1, 3): direita -> esquerda
+        const actualCol = rowFromTop % 2 === 0 ? colInRow : (cols - 1 - colInRow);
+        const x = startX + actualCol * stepX;
+        const y = topY + rowFromTop * stepY;
+
+        let type = typeCycle[(i - 1) % typeCycle.length];
+        let label = 'FÍSICA';
+        let shortName = 'Desafio de Física';
+
+        if (i === 0) {
+          type = 'start';
+          label = 'BASE';
+          shortName = 'Base de Lançamento';
+        } else if (i === 29) {
+          type = 'end';
+          label = 'META';
+          shortName = 'Estação Final';
+        } else if (type === 'blue') {
+          label = 'FÍSICA';
+          shortName = 'Desafio de Física';
+        } else if (type === 'yellow') {
+          label = 'EXP.';
+          shortName = 'Experimento';
+        } else if (type === 'green') {
+          label = '+CASA';
+          shortName = 'Impulso Cósmico';
+        } else if (type === 'red') {
+          label = 'FALHA';
+          shortName = 'Falha Física';
+        } else if (type === 'purple') {
+          label = 'ESPEC.';
+          shortName = 'Desafio Especial';
+        }
+
+        tiles.push({
+          index: i,
+          number: i + 1,
+          x,
+          y,
+          type,
+          label,
+          shortName
+        });
+      }
+      return tiles;
+    }
+
+    /* =======================================================================
+       MÓDULO 5: CONTROLADOR PRINCIPAL DO JOGO FÍSICA QUEST
+       ======================================================================= */
+    class FisicaQuestGame {
+      constructor() {
+        this.audio = new RetroAudioEngine();
+        this.fx = new SpaceAndFXRenderer(
+          document.getElementById('space-bg-canvas'),
+          document.getElementById('fx-canvas')
+        );
+        this.tiles = buildBoardTiles();
+
+        // Configurações
+        this.settings = {
+          sound: true,
+          crt: true,
+          fastSpeed: false
+        };
+
+        // Configuração da próxima partida
+        this.setupCount = 2;
+        this.setupPlayers = [
+          { name: 'Astronauta 1', color: PLAYER_COLORS[0].hex },
+          { name: 'Astronauta 2', color: PLAYER_COLORS[1].hex },
+          { name: 'Astronauta 3', color: PLAYER_COLORS[2].hex },
+          { name: 'Astronauta 4', color: PLAYER_COLORS[3].hex }
+        ];
+
+        // Estado da partida ativa
+        this.players = [];
+        this.currentPlayerIndex = 0;
+        this.isBusy = false;
+        this.boardZoomed = false;
+        this.usedQuestionIndices = new Set();
+        this.activeChallenge = null;
+        this.logs = [];
+
+        this.cacheDOM();
+        this.bindEvents();
+        this.renderSetupScreen();
+        this.buildBoardSVG();
+        this.startLoop();
+      }
+
+      cacheDOM() {
+        this.screens = {
+          menu: document.getElementById('screen-menu'),
+          setup: document.getElementById('screen-setup'),
+          game: document.getElementById('screen-game'),
+          victory: document.getElementById('screen-victory')
+        };
+
+        this.boardBackdropLayer = document.getElementById('board-backdrop-layer');
+        this.boardPathLayer = document.getElementById('board-path-layer');
+        this.boardTilesLayer = document.getElementById('board-tiles-layer');
+        this.boardPawnsLayer = document.getElementById('board-pawns-layer');
+        this.boardSvg = document.getElementById('board-svg');
+
+        this.scannerBadge = document.getElementById('scanner-badge');
+        this.scannerInfo = document.getElementById('scanner-info');
+
+        this.currentTurnName = document.getElementById('current-turn-name');
+        this.currentTurnPos = document.getElementById('current-turn-pos');
+        this.currentTurnCombo = document.getElementById('current-turn-combo');
+
+        this.diceBox = document.getElementById('dice-box');
+        this.dicePips = Array.from(document.querySelectorAll('.dice-pip'));
+        this.diceResultLabel = document.getElementById('dice-result-label');
+        this.diceHintLabel = document.getElementById('dice-hint-label');
+        this.btnRollDice = document.getElementById('btn-roll-dice');
+
+        this.scoreboardList = document.getElementById('scoreboard-list');
+        this.gameLogList = document.getElementById('game-log-list');
+
+        this.modalChallenge = document.getElementById('modal-challenge');
+        this.cardModalBox = document.getElementById('card-modal-box');
+        this.cardTypeTag = document.getElementById('card-type-tag');
+        this.cardTopicBadge = document.getElementById('card-topic-badge');
+        this.cardModalTitle = document.getElementById('card-modal-title');
+        this.cardQuestionText = document.getElementById('card-question-text');
+        this.cardOptionsList = document.getElementById('card-options-list');
+        this.cardFeedbackBox = document.getElementById('card-feedback-box');
+        this.cardFeedbackTitle = document.getElementById('card-feedback-title');
+        this.cardFeedbackDesc = document.getElementById('card-feedback-desc');
+        this.btnCardContinue = document.getElementById('btn-card-continue');
+      }
+
+      bindEvents() {
+        // Menu Principal
+        document.getElementById('btn-go-setup').addEventListener('click', () => {
+          this.audio.click();
+          this.showScreen('setup');
+          this.renderSetupScreen();
+        });
+
+        document.getElementById('btn-open-howto').addEventListener('click', () => {
+          this.audio.click();
+          document.getElementById('modal-howto').classList.add('active');
+        });
+
+        document.getElementById('btn-open-about').addEventListener('click', () => {
+          this.audio.click();
+          document.getElementById('modal-about').classList.add('active');
+        });
+
+        document.getElementById('btn-open-settings').addEventListener('click', () => {
+          this.audio.click();
+          document.getElementById('modal-settings').classList.add('active');
+        });
+
+        document.querySelectorAll('.close-info-modal').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.audio.click();
+            const targetId = btn.getAttribute('data-target');
+            document.getElementById(targetId).classList.remove('active');
+          });
+        });
+
+        // Configurações
+        document.getElementById('btn-toggle-sound').addEventListener('click', (e) => {
+          this.settings.sound = !this.settings.sound;
+          this.audio.enabled = this.settings.sound;
+          e.target.textContent = this.settings.sound ? 'LIGADO' : 'DESLIGADO';
+          e.target.className = `pixel-btn btn-sm ${this.settings.sound ? 'btn-green' : 'btn-red'}`;
+          if (this.settings.sound) this.audio.click();
+        });
+
+        document.getElementById('btn-toggle-crt').addEventListener('click', (e) => {
+          this.audio.click();
+          this.settings.crt = !this.settings.crt;
+          e.target.textContent = this.settings.crt ? 'LIGADO' : 'DESLIGADO';
+          e.target.className = `pixel-btn btn-sm ${this.settings.crt ? 'btn-green' : 'btn-red'}`;
+          document.getElementById('crt-overlay').classList.toggle('disabled', !this.settings.crt);
+        });
+
+        document.getElementById('btn-toggle-speed').addEventListener('click', (e) => {
+          this.audio.click();
+          this.settings.fastSpeed = !this.settings.fastSpeed;
+          e.target.textContent = this.settings.fastSpeed ? 'TURBO' : 'NORMAL';
+          e.target.className = `pixel-btn btn-sm ${this.settings.fastSpeed ? 'btn-gold' : ''}`;
+        });
+
+        // Seleção de quantidade de jogadores
+        document.querySelectorAll('.count-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.audio.click();
+            this.setupCount = parseInt(btn.getAttribute('data-count'), 10);
+            document.querySelectorAll('.count-btn').forEach((b) => {
+              b.classList.toggle('selected', parseInt(b.getAttribute('data-count'), 10) === this.setupCount);
+            });
+            this.renderSetupScreen();
+          });
+        });
+
+        document.getElementById('btn-back-menu-setup').addEventListener('click', () => {
+          this.audio.click();
+          this.showScreen('menu');
+        });
+
+        document.getElementById('btn-start-match').addEventListener('click', () => {
+          this.audio.click();
+          this.startMatch();
+        });
+
+        // Controles da partida
+        document.getElementById('btn-game-menu').addEventListener('click', () => {
+          this.audio.click();
+          this.isBusy = false;
+          this.modalChallenge.classList.remove('active');
+          this.showScreen('menu');
+        });
+
+        document.getElementById('btn-game-restart').addEventListener('click', () => {
+          this.audio.click();
+          this.startMatch();
+        });
+
+        document.getElementById('btn-board-zoom').addEventListener('click', (e) => {
+          this.audio.click();
+          this.boardZoomed = !this.boardZoomed;
+          e.target.textContent = this.boardZoomed ? '🔍 ZOOM: ON' : '🔍 ZOOM: OFF';
+          this.updateBoardZoom();
+        });
+
+        const triggerRoll = () => {
+          if (this.isBusy) return;
+          this.handleRollDice();
+        };
+
+        this.btnRollDice.addEventListener('click', triggerRoll);
+        this.diceBox.addEventListener('click', triggerRoll);
+        this.diceBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerRoll();
+          }
+        });
+
+        this.btnCardContinue.addEventListener('click', () => {
+          this.audio.click();
+          this.closeChallengeAndAdvanceTurn();
+        });
+
+        // Tela de Vitória
+        document.getElementById('btn-play-again').addEventListener('click', () => {
+          this.audio.click();
+          this.startMatch();
+        });
+
+        document.getElementById('btn-victory-menu').addEventListener('click', () => {
+          this.audio.click();
+          this.showScreen('menu');
+        });
+      }
+
+      showScreen(name) {
+        Object.values(this.screens).forEach((s) => s.classList.remove('active'));
+        if (this.screens[name]) {
+          this.screens[name].classList.add('active');
+        }
+      }
+
+      /* =====================================================================
+         TELA DE CONFIGURAÇÃO
+         ===================================================================== */
+      createRobotPreviewSVG(color) {
+        return `
+          <svg width="44" height="44" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="7" y="1" width="2" height="2" fill="#ffd43b"/>
+            <rect x="7" y="3" width="2" height="1" fill="#adb5bd"/>
+            <rect x="4" y="4" width="8" height="5" fill="${color}" stroke="#ffffff" stroke-width="0.6"/>
+            <rect x="5" y="5" width="2" height="2" fill="#050816"/>
+            <rect x="9" y="5" width="2" height="2" fill="#050816"/>
+            <rect x="5" y="5" width="1" height="1" fill="#3bc9db"/>
+            <rect x="9" y="5" width="1" height="1" fill="#3bc9db"/>
+            <rect x="6" y="7" width="4" height="1" fill="#ffd43b"/>
+            <rect x="2" y="5" width="2" height="3" fill="#ced4da"/>
+            <rect x="12" y="5" width="2" height="3" fill="#ced4da"/>
+            <rect x="5" y="9" width="6" height="4" fill="#495057" stroke="#dee2e6" stroke-width="0.6"/>
+            <rect x="7" y="10" width="2" height="2" fill="${color}"/>
+            <rect x="5" y="13" width="2" height="2" fill="#adb5bd"/>
+            <rect x="9" y="13" width="2" height="2" fill="#adb5bd"/>
+          </svg>
+        `;
+      }
+
+      renderSetupScreen() {
+        const grid = document.getElementById('players-config-grid');
+        grid.innerHTML = '';
+
+        for (let i = 0; i < this.setupCount; i++) {
+          const p = this.setupPlayers[i];
+          const slot = document.createElement('div');
+          slot.className = 'pixel-box-dark player-config-slot';
+
+          const header = document.createElement('div');
+          header.className = 'player-slot-header';
+          header.innerHTML = `<span>ROBÔ 0${i + 1}</span><span style="color:${p.color};">■ PEÃO</span>`;
+
+          const body = document.createElement('div');
+          body.className = 'player-slot-body';
+
+          const robotBox = document.createElement('div');
+          robotBox.className = 'robot-preview-box';
+          robotBox.style.borderColor = p.color;
+          robotBox.innerHTML = this.createRobotPreviewSVG(p.color);
+
+          const controls = document.createElement('div');
+          controls.className = 'player-slot-controls';
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = 14;
+          input.className = 'pixel-input';
+          input.value = p.name;
+          input.placeholder = `Explorador ${i + 1}`;
+          input.addEventListener('input', (e) => {
+            this.setupPlayers[i].name = e.target.value.trim() || `Explorador ${i + 1}`;
+          });
+
+          const swatchesWrap = document.createElement('div');
+          swatchesWrap.className = 'color-swatches';
+
+          PLAYER_COLORS.forEach((col) => {
+            const sw = document.createElement('button');
+            sw.type = 'button';
+            sw.className = `color-swatch ${p.color === col.hex ? 'active' : ''}`;
+            sw.style.backgroundColor = col.hex;
+            sw.title = col.name;
+            sw.addEventListener('click', () => {
+              this.audio.click();
+              const prevColor = this.setupPlayers[i].color;
+              // Garante que dois robôs nunca fiquem com a mesma cor: se outro robô usar col.hex, troca com ele
+              const conflictIdx = this.setupPlayers.findIndex((other, idx) => idx !== i && other.color === col.hex);
+              this.setupPlayers[i].color = col.hex;
+              if (conflictIdx !== -1) {
+                this.setupPlayers[conflictIdx].color = prevColor;
+              }
+              this.renderSetupScreen();
+            });
+            swatchesWrap.appendChild(sw);
+          });
+
+          controls.appendChild(input);
+          controls.appendChild(swatchesWrap);
+
+          body.appendChild(robotBox);
+          body.appendChild(controls);
+
+          slot.appendChild(header);
+          slot.appendChild(body);
+          grid.appendChild(slot);
+        }
+      }
+
+      /* =====================================================================
+         CONSTRUÇÃO DO TABULEIRO ESPACIAL SVG (30 CASAS SERPENTEADAS)
+         ===================================================================== */
+      createSVG(tag, attrs = {}) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      buildBoardSVG() {
+        this.boardBackdropLayer.innerHTML = '';
+        this.boardPathLayer.innerHTML = '';
+        this.boardTilesLayer.innerHTML = '';
+
+        // Grade espacial sutil de fundo no tabuleiro
+        for (let gx = 40; gx < 1000; gx += 40) {
+          this.boardBackdropLayer.appendChild(this.createSVG('line', {
+            x1: gx, y1: 12, x2: gx, y2: 608,
+            stroke: '#172554', 'stroke-width': '1', 'stroke-dasharray': '3 7', opacity: '0.45'
+          }));
+        }
+        for (let gy = 40; gy < 620; gy += 40) {
+          this.boardBackdropLayer.appendChild(this.createSVG('line', {
+            x1: 12, y1: gy, x2: 988, y2: gy,
+            stroke: '#172554', 'stroke-width': '1', 'stroke-dasharray': '3 7', opacity: '0.45'
+          }));
+        }
+
+        // Nó Quântico Central + Constelações + Asteroides + Sondas Orbitais no mapa SVG
+        this.boardBackdropLayer.appendChild(this.createSVG('circle', {
+          cx: '500', cy: '310', r: '62',
+          fill: 'none', stroke: '#364fc7', 'stroke-width': '2', 'stroke-dasharray': '6 6', opacity: '0.55'
+        }));
+        this.boardBackdropLayer.appendChild(this.createSVG('circle', {
+          cx: '500', cy: '310', r: '34',
+          fill: '#101b3f', stroke: '#748ffc', 'stroke-width': '2.5', opacity: '0.72'
+        }));
+        const coreLabel = this.createSVG('text', {
+          x: '500', y: '308', 'text-anchor': 'middle', fill: '#a5d8ff',
+          'font-family': "'Press Start 2P', monospace", 'font-size': '6.5', opacity: '0.85'
+        });
+        coreLabel.textContent = 'NÓ';
+        this.boardBackdropLayer.appendChild(coreLabel);
+        const coreLabel2 = this.createSVG('text', {
+          x: '500', y: '319', 'text-anchor': 'middle', fill: '#ffd43b',
+          'font-family': "'Press Start 2P', monospace", 'font-size': '6', opacity: '0.85'
+        });
+        coreLabel2.textContent = 'QUÂNTICO';
+        this.boardBackdropLayer.appendChild(coreLabel2);
+
+        // Constelações decorativas
+        const constellations = [
+          [[190, 155], [225, 138], [260, 158]],
+          [[735, 455], [775, 435], [810, 462]]
+        ];
+        constellations.forEach((pts) => {
+          for (let i = 0; i < pts.length - 1; i++) {
+            this.boardBackdropLayer.appendChild(this.createSVG('line', {
+              x1: pts[i][0], y1: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1],
+              stroke: '#4c6ef5', 'stroke-width': '1.5', 'stroke-dasharray': '3 4', opacity: '0.5'
+            }));
+          }
+          pts.forEach(([px, py]) => {
+            this.boardBackdropLayer.appendChild(this.createSVG('rect', {
+              x: px - 2.5, y: py - 2.5, width: '5', height: '5', fill: '#ffe066', opacity: '0.75'
+            }));
+          });
+        });
+
+        // Asteroides e sondas orbitais decorativos
+        const asteroids = [
+          { x: 255, y: 245, r: 9, fill: '#495057', hi: '#adb5bd' },
+          { x: 745, y: 225, r: 11, fill: '#343a40', hi: '#868e96' },
+          { x: 315, y: 465, r: 8, fill: '#495057', hi: '#ced4da' }
+        ];
+        asteroids.forEach((a) => {
+          this.boardBackdropLayer.appendChild(this.createSVG('polygon', {
+            points: `${a.x},${a.y - a.r} ${a.x + a.r},${a.y - 2} ${a.x + a.r * 0.7},${a.y + a.r} ${a.x - a.r * 0.8},${a.y + a.r * 0.8} ${a.x - a.r},${a.y - 3}`,
+            fill: a.fill, stroke: a.hi, 'stroke-width': '1.5', opacity: '0.78'
+          }));
+        });
+
+        // Marco da Base de Lançamento (próximo à Casa 1)
+        const baseTile = this.tiles[0];
+        this.boardBackdropLayer.appendChild(this.createSVG('rect', {
+          x: baseTile.x - 46, y: baseTile.y - 38, width: '10', height: '38',
+          fill: '#495057', stroke: '#adb5bd', 'stroke-width': '1.5'
+        }));
+        this.boardBackdropLayer.appendChild(this.createSVG('rect', {
+          x: baseTile.x - 50, y: baseTile.y - 44, width: '18', height: '6',
+          fill: '#ff6b6b', stroke: '#ffd43b', 'stroke-width': '1.5'
+        }));
+
+        // Marco da Estação Final (próximo à Casa 30)
+        const endTile = this.tiles[29];
+        this.boardBackdropLayer.appendChild(this.createSVG('circle', {
+          cx: endTile.x, cy: endTile.y, r: '44',
+          fill: 'none', stroke: '#ffd43b', 'stroke-width': '2', 'stroke-dasharray': '5 5', opacity: '0.75'
+        }));
+        this.boardBackdropLayer.appendChild(this.createSVG('line', {
+          x1: endTile.x, y1: endTile.y - 31, x2: endTile.x, y2: endTile.y - 49,
+          stroke: '#ffe066', 'stroke-width': '2.5'
+        }));
+        this.boardBackdropLayer.appendChild(this.createSVG('circle', {
+          cx: endTile.x, cy: endTile.y - 51, r: '4',
+          fill: '#ff6b6b', stroke: '#fff3bf', 'stroke-width': '1.5'
+        }));
+
+        // Trilha conectando as 30 casas em ordem
+        let pathD = '';
+        this.tiles.forEach((tile, idx) => {
+          pathD += (idx === 0 ? `M ${tile.x} ${tile.y}` : ` L ${tile.x} ${tile.y}`);
+        });
+
+        // Sombra / duto externo
+        this.boardPathLayer.appendChild(this.createSVG('path', {
+          d: pathD,
+          fill: 'none',
+          stroke: '#060c24',
+          'stroke-width': '20',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Linha energética central
+        this.boardPathLayer.appendChild(this.createSVG('path', {
+          d: pathD,
+          fill: 'none',
+          stroke: '#4c6ef5',
+          'stroke-width': '9',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Pontilhado de direção / pulso energético
+        this.boardPathLayer.appendChild(this.createSVG('path', {
+          d: pathD,
+          fill: 'none',
+          stroke: '#ffd43b',
+          'stroke-width': '3',
+          'stroke-dasharray': '4 12',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          opacity: '0.9'
+        }));
+
+        const colorMap = {
+          start: { fill: '#0ca678', hi: '#63e6be', stroke: '#c3fae8' },
+          end: { fill: '#e67700', hi: '#ffd43b', stroke: '#fff3bf' },
+          blue: { fill: '#1c7ed6', hi: '#74c0fc', stroke: '#d0ebff' },
+          yellow: { fill: '#d97706', hi: '#ffd43b', stroke: '#fff3bf' },
+          green: { fill: '#2b8a3e', hi: '#69db7c', stroke: '#d3f9d8' },
+          red: { fill: '#c92a2a', hi: '#ff8787', stroke: '#ffe3e3' },
+          purple: { fill: '#7048e8', hi: '#b197fc', stroke: '#e5dbff' }
+        };
+
+        const octagonPoints = (r) => {
+          const c = r * 0.44;
+          return `${-c},${-r} ${c},${-r} ${r},${-c} ${r},${c} ${c},${r} ${-c},${r} ${-r},${c} ${-r},${-c}`;
+        };
+
+        const diamondPoints = (r) => `0,${-r * 1.15} ${r * 1.15},0 0,${r * 1.15} ${-r * 1.15},0`;
+
+        const hexagonPoints = (r) => {
+          const w = r * 1.08;
+          const h = r * 0.88;
+          const s = r * 0.45;
+          return `${-s},${-h} ${s},${-h} ${w},0 ${s},${h} ${-s},${h} ${-w},0`;
+        };
+
+        this.tiles.forEach((tile) => {
+          const pal = colorMap[tile.type] || colorMap.blue;
+          const isSpecialStation = tile.type === 'start' || tile.type === 'end';
+          const r = isSpecialStation ? 32 : 25;
+
+          const g = this.createSVG('g', {
+            class: 'tile-group',
+            transform: `translate(${tile.x}, ${tile.y})`
+          });
+
+          if (isSpecialStation) {
+            // Plataforma octogonal de estação espacial
+            g.appendChild(this.createSVG('polygon', {
+              points: octagonPoints(r),
+              transform: 'translate(2, 5)',
+              fill: '#040714',
+              opacity: '0.78'
+            }));
+            g.appendChild(this.createSVG('polygon', {
+              class: 'tile-shape',
+              points: octagonPoints(r),
+              fill: pal.fill,
+              stroke: pal.stroke,
+              'stroke-width': '3.5'
+            }));
+            g.appendChild(this.createSVG('circle', {
+              cx: '0', cy: '0', r: r - 7,
+              fill: 'none', stroke: pal.hi, 'stroke-width': '1.5', 'stroke-dasharray': '4 3', opacity: '0.85'
+            }));
+          } else if (tile.type === 'yellow') {
+            // Pod circular com aro orbital para Experimentos
+            g.appendChild(this.createSVG('circle', {
+              cx: '2', cy: '5', r: r,
+              fill: '#040714', opacity: '0.75'
+            }));
+            g.appendChild(this.createSVG('circle', {
+              cx: '0', cy: '0', r: r + 4,
+              fill: 'none', stroke: pal.hi, 'stroke-width': '1.5', 'stroke-dasharray': '5 4', opacity: '0.8'
+            }));
+            g.appendChild(this.createSVG('circle', {
+              class: 'tile-shape',
+              cx: '0', cy: '0', r: r,
+              fill: pal.fill, stroke: pal.stroke, 'stroke-width': '2.5'
+            }));
+          } else if (tile.type === 'purple') {
+            // Losango com anel para Desafios Especiais
+            g.appendChild(this.createSVG('polygon', {
+              points: diamondPoints(r),
+              transform: 'translate(2, 5)',
+              fill: '#040714',
+              opacity: '0.75'
+            }));
+            g.appendChild(this.createSVG('polygon', {
+              class: 'tile-shape',
+              points: diamondPoints(r),
+              fill: pal.fill,
+              stroke: pal.stroke,
+              'stroke-width': '2.8'
+            }));
+          } else if (tile.type === 'green' || tile.type === 'red') {
+            // Cápsula hexagonal para Impulso e Falha Física
+            g.appendChild(this.createSVG('polygon', {
+              points: hexagonPoints(r),
+              transform: 'translate(2, 5)',
+              fill: '#040714',
+              opacity: '0.75'
+            }));
+            g.appendChild(this.createSVG('polygon', {
+              class: 'tile-shape',
+              points: hexagonPoints(r),
+              fill: pal.fill,
+              stroke: pal.stroke,
+              'stroke-width': '2.5'
+            }));
+          } else {
+            // Base chanfrada clássica para Desafios de Física (Azul)
+            g.appendChild(this.createSVG('rect', {
+              x: -r + 2,
+              y: -r + 5,
+              width: r * 2,
+              height: r * 2,
+              rx: 6,
+              fill: '#040714',
+              opacity: '0.75'
+            }));
+            g.appendChild(this.createSVG('rect', {
+              class: 'tile-shape',
+              x: -r,
+              y: -r,
+              width: r * 2,
+              height: r * 2,
+              rx: 6,
+              fill: pal.fill,
+              stroke: pal.stroke,
+              'stroke-width': '2.5'
+            }));
+            g.appendChild(this.createSVG('line', {
+              x1: -r + 5,
+              y1: -r + 4,
+              x2: r - 5,
+              y2: -r + 4,
+              stroke: pal.hi,
+              'stroke-width': '2.5',
+              opacity: '0.85'
+            }));
+          }
+
+          // Número da casa
+          const numText = this.createSVG('text', {
+            x: '0',
+            y: isSpecialStation ? '-4' : '-3',
+            'text-anchor': 'middle',
+            fill: '#ffffff',
+            'font-family': "'Press Start 2P', monospace",
+            'font-size': isSpecialStation ? '10' : '8.5',
+            stroke: '#050816',
+            'stroke-width': '2.5',
+            'paint-order': 'stroke'
+          });
+          numText.textContent = String(tile.number);
+          g.appendChild(numText);
+
+          // Rótulo do tipo de casa
+          const typeText = this.createSVG('text', {
+            x: '0',
+            y: isSpecialStation ? '13' : '11',
+            'text-anchor': 'middle',
+            fill: '#fff9db',
+            'font-family': "'Press Start 2P', monospace",
+            'font-size': '6.5',
+            stroke: '#050816',
+            'stroke-width': '2',
+            'paint-order': 'stroke'
+          });
+          typeText.textContent = tile.label;
+          g.appendChild(typeText);
+
+          // Interação do Scanner ao passar o mouse ou tocar
+          const inspectTile = () => {
+            const occupants = (this.players || [])
+              .filter((p) => p.pos === tile.index)
+              .map((p) => p.name);
+
+            this.scannerBadge.textContent = `CASA ${tile.number}/30`;
+            this.scannerBadge.style.borderColor = pal.stroke;
+            this.scannerBadge.style.color = pal.hi;
+
+            let desc = `${tile.shortName} (${tile.label})`;
+            if (tile.type === 'blue') desc += ' — Responda uma questão de Física para ganhar pontos e combo.';
+            if (tile.type === 'yellow') desc += ' — Experimento físico: acertando, ganha pontos e uma Carta Cósmica!';
+            if (tile.type === 'green') desc += ' — Impulso cósmico: avança casas extras e soma pontos.';
+            if (tile.type === 'red') desc += ' — Falha física: recua casas ou perde a próxima rodada.';
+            if (tile.type === 'purple') desc += ' — Desafio especial de alta recompensa (+180 pts).';
+            if (tile.type === 'start') desc += ' — Início da expedição espacial.';
+            if (tile.type === 'end') desc += ' — Chegue aqui para concluir a jornada e vencer!';
+            if (occupants.length > 0) desc += ` • Aqui agora: ${occupants.join(', ')}.`;
+
+            this.scannerInfo.textContent = desc;
+          };
+
+          g.addEventListener('mouseenter', inspectTile);
+          g.addEventListener('click', () => {
+            this.audio.click();
+            inspectTile();
+          });
+
+          this.boardTilesLayer.appendChild(g);
+        });
+      }
+
+      /* =====================================================================
+         INICIALIZAÇÃO E ATUALIZAÇÃO DA PARTIDA
+         ===================================================================== */
+      startMatch() {
+        this.players = [];
+        for (let i = 0; i < this.setupCount; i++) {
+          const cfg = this.setupPlayers[i];
+          this.players.push({
+            id: i,
+            name: cfg.name || `Explorador ${i + 1}`,
+            color: cfg.color,
+            pos: 0,
+            score: 0,
+            combo: 0,
+            skipNextTurn: false,
+            cards: []
+          });
+        }
+
+        this.currentPlayerIndex = 0;
+        this.isBusy = false;
+        this.usedQuestionIndices.clear();
+        this.activeChallenge = null;
+        this.logs = [];
+
+        this.setDiceFace(6);
+        this.diceResultLabel.textContent = 'DADO PRONTO';
+        this.diceHintLabel.textContent = `Vez de ${this.players[0].name}.`;
+        this.btnRollDice.disabled = false;
+
+        this.addLog(`Expedição iniciada com ${this.players.length} astronautas na Base de Lançamento!`, 'special');
+        this.showScreen('game');
+        this.updateBoardZoom();
+        this.renderGameUI();
+      }
+
+      getCurrentPlayer() {
+        return this.players[this.currentPlayerIndex];
+      }
+
+      addLog(text, kind = '') {
+        this.logs.unshift({ text, kind });
+        if (this.logs.length > 25) this.logs.pop();
+        this.renderLogList();
+      }
+
+      renderLogList() {
+        this.gameLogList.innerHTML = '';
+        this.logs.forEach((entry) => {
+          const div = document.createElement('div');
+          div.className = `log-entry ${entry.kind}`;
+          div.textContent = entry.text;
+          this.gameLogList.appendChild(div);
+        });
+      }
+
+      renderGameUI() {
+        const cur = this.getCurrentPlayer();
+        const curTile = this.tiles[cur.pos];
+
+        this.currentTurnName.textContent = cur.name.toUpperCase();
+        this.currentTurnName.style.color = cur.color;
+        this.currentTurnPos.textContent = `Casa ${curTile.number}/30 • ${curTile.shortName}`;
+
+        if (cur.combo >= 2) {
+          this.currentTurnCombo.style.display = 'inline-block';
+          this.currentTurnCombo.textContent = `COMBO x${cur.combo}`;
+        } else {
+          this.currentTurnCombo.style.display = 'none';
+        }
+
+        // Placar
+        this.scoreboardList.innerHTML = '';
+        this.players.forEach((p, idx) => {
+          const block = document.createElement('div');
+          block.style.display = 'flex';
+          block.style.flexDirection = 'column';
+          block.style.gap = '3px';
+
+          const row = document.createElement('div');
+          row.className = `player-score-row ${idx === this.currentPlayerIndex ? 'active-turn' : ''} ${p.skipNextTurn ? 'skipped' : ''}`;
+
+          const left = document.createElement('div');
+          left.className = 'score-left';
+
+          const badge = document.createElement('span');
+          badge.className = 'pawn-dot-badge';
+          badge.style.backgroundColor = p.color;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'score-name';
+          nameSpan.textContent = `${p.name} (C${p.pos + 1})${p.skipNextTurn ? ' [PAUSA]' : ''}`;
+
+          left.appendChild(badge);
+          left.appendChild(nameSpan);
+
+          const right = document.createElement('div');
+          right.className = 'score-right';
+
+          const ptsSpan = document.createElement('span');
+          ptsSpan.textContent = `${p.score} PTS`;
+
+          const cardBtn = document.createElement('button');
+          cardBtn.type = 'button';
+          cardBtn.className = 'card-badge-btn';
+          cardBtn.textContent = `🃏 ${p.cards.length}`;
+          cardBtn.title = p.cards.length > 0 ? `Usar carta: ${p.cards[0].name}` : 'Sem cartas cósmicas';
+          cardBtn.disabled = this.isBusy || idx !== this.currentPlayerIndex || p.cards.length === 0;
+          cardBtn.addEventListener('click', () => {
+            this.audio.click();
+            this.useCosmicCard(idx);
+          });
+
+          right.appendChild(ptsSpan);
+          right.appendChild(cardBtn);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          block.appendChild(row);
+
+          if (p.cards.length > 0) {
+            const strip = document.createElement('div');
+            strip.className = 'player-cards-strip';
+            p.cards.forEach((c) => {
+              const chip = document.createElement('span');
+              chip.className = 'mini-card-chip';
+              chip.textContent = `★ ${c.name}`;
+              strip.appendChild(chip);
+            });
+            block.appendChild(strip);
+          }
+
+          this.scoreboardList.appendChild(block);
+        });
+
+        this.renderPawns();
+        this.updateBoardZoom();
+      }
+
+      updateBoardZoom() {
+        if (!this.boardZoomed || !this.players || this.players.length === 0) {
+          this.boardSvg.style.transform = 'scale(1)';
+          return;
+        }
+        const cur = this.getCurrentPlayer();
+        const tile = this.tiles[cur.pos];
+        const tx = ((500 - tile.x) / 500) * 18;
+        const ty = ((310 - tile.y) / 310) * 18;
+        this.boardSvg.style.transform = `scale(1.24) translate(${tx}%, ${ty}%)`;
+      }
+
+      renderPawns(hoppingPlayerId = null) {
+        if (!this.players || this.players.length === 0) return;
+
+        // Agrupa jogadores na mesma casa para evitar sobreposição total
+        const byTile = new Map();
+        this.players.forEach((p) => {
+          if (!byTile.has(p.pos)) byTile.set(p.pos, []);
+          byTile.get(p.pos).push(p);
+        });
+
+        const offsets = [
+          { dx: -11, dy: -10 },
+          { dx: 11, dy: -10 },
+          { dx: -11, dy: 11 },
+          { dx: 11, dy: 11 }
+        ];
+
+        const existingMap = new Map();
+        this.boardPawnsLayer.querySelectorAll('.pawn-token[data-player-id]').forEach((el) => {
+          existingMap.set(Number(el.getAttribute('data-player-id')), el);
+        });
+
+        const activeIds = new Set();
+
+        byTile.forEach((group, tileIdx) => {
+          const tile = this.tiles[tileIdx];
+          group.forEach((p, i) => {
+            activeIds.add(p.id);
+            const off = group.length === 1 ? { dx: 0, dy: -2 } : offsets[i % offsets.length];
+            const px = tile.x + off.dx;
+            const py = tile.y + off.dy;
+            const isCurrent = p.id === this.currentPlayerIndex;
+            const isHopping = hoppingPlayerId === p.id;
+            const mode = p.id % 4; // 0: Voador, 1: Andante, 2: Carro, 3: Teleporte
+
+            let g = existingMap.get(p.id);
+            if (!g) {
+              g = this.createSVG('g', {
+                class: 'pawn-token',
+                'data-player-id': String(p.id),
+                transform: `translate(${px}, ${py})`
+              });
+
+              g.appendChild(this.createSVG('circle', {
+                class: 'pawn-turn-ring',
+                cx: '0',
+                cy: '0',
+                r: '19',
+                fill: 'none',
+                stroke: '#ffd43b',
+                'stroke-width': '3',
+                'stroke-dasharray': '4 3'
+              }));
+
+              // Sombra no chão da casa
+              g.appendChild(this.createSVG('ellipse', {
+                cx: '0',
+                cy: '12',
+                rx: '11',
+                ry: '4',
+                fill: '#040714',
+                opacity: '0.82'
+              }));
+
+              const spriteGroup = this.createSVG('g', { class: 'pawn-sprite-rig' });
+
+              // --- MODO 0: ROBÔ VOADOR (flutua e voa com propulsor) ---
+              const flyRig = this.createSVG('g', { class: 'pawn-mode-0' });
+              flyRig.appendChild(this.createSVG('rect', {
+                x: '-12', y: '-5', width: '3', height: '7', fill: '#e9ecef', stroke: '#050816', 'stroke-width': '1'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                x: '9', y: '-5', width: '3', height: '7', fill: '#e9ecef', stroke: '#050816', 'stroke-width': '1'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                class: 'pawn-jet-flame', x: '-11.5', y: '2', width: '2', height: '6', fill: '#ffd43b'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                class: 'pawn-jet-flame', x: '9.5', y: '2', width: '2', height: '6', fill: '#ffd43b'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                class: 'pawn-body', x: '-8', y: '-11', width: '16', height: '18', rx: '3',
+                fill: p.color, stroke: '#ffffff', 'stroke-width': '2.4'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                x: '-5', y: '-8', width: '10', height: '5', fill: '#070d24'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                x: '-3', y: '-7', width: '2', height: '2', fill: '#3bc9db'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                x: '1', y: '-7', width: '2', height: '2', fill: '#3bc9db'
+              }));
+              flyRig.appendChild(this.createSVG('rect', {
+                x: '-1.5', y: '-15', width: '3', height: '4', fill: '#ffd43b'
+              }));
+              spriteGroup.appendChild(flyRig);
+
+              // --- MODO 1: ROBÔ ANDANTE (fica no chão e caminha alternando pernas) ---
+              const walkRig = this.createSVG('g', { class: 'pawn-mode-1' });
+              const leftLeg = this.createSVG('g', { class: 'pawn-leg-left' });
+              leftLeg.appendChild(this.createSVG('rect', {
+                x: '-6', y: '5', width: '4', height: '6', fill: '#ced4da', stroke: '#050816', 'stroke-width': '1.2'
+              }));
+              leftLeg.appendChild(this.createSVG('rect', {
+                x: '-7', y: '9', width: '5', height: '3', fill: '#ffd43b'
+              }));
+              const rightLeg = this.createSVG('g', { class: 'pawn-leg-right' });
+              rightLeg.appendChild(this.createSVG('rect', {
+                x: '2', y: '5', width: '4', height: '6', fill: '#ced4da', stroke: '#050816', 'stroke-width': '1.2'
+              }));
+              rightLeg.appendChild(this.createSVG('rect', {
+                x: '2', y: '9', width: '5', height: '3', fill: '#ffd43b'
+              }));
+              walkRig.appendChild(leftLeg);
+              walkRig.appendChild(rightLeg);
+              walkRig.appendChild(this.createSVG('rect', {
+                class: 'pawn-body', x: '-8', y: '-11', width: '16', height: '17', rx: '2',
+                fill: p.color, stroke: '#ffffff', 'stroke-width': '2.4'
+              }));
+              walkRig.appendChild(this.createSVG('rect', {
+                x: '-5', y: '-8', width: '10', height: '4', fill: '#070d24'
+              }));
+              walkRig.appendChild(this.createSVG('rect', {
+                x: '-3', y: '-7', width: '2', height: '2', fill: '#69db7c'
+              }));
+              walkRig.appendChild(this.createSVG('rect', {
+                x: '1', y: '-7', width: '2', height: '2', fill: '#69db7c'
+              }));
+              spriteGroup.appendChild(walkRig);
+
+              // --- MODO 2: ROBÔ CARRO / ROVER (vira veículo com rodas ao andar) ---
+              const carRig = this.createSVG('g', { class: 'pawn-mode-2' });
+              carRig.appendChild(this.createSVG('rect', {
+                x: '-12', y: '-3', width: '24', height: '10', rx: '3',
+                fill: '#343a40', stroke: '#ffffff', 'stroke-width': '2'
+              }));
+              carRig.appendChild(this.createSVG('rect', {
+                class: 'pawn-body', x: '-7', y: '-10', width: '14', height: '8', rx: '2',
+                fill: p.color, stroke: '#ffffff', 'stroke-width': '2'
+              }));
+              carRig.appendChild(this.createSVG('rect', {
+                x: '-4', y: '-8', width: '8', height: '4', fill: '#3bc9db'
+              }));
+              // Farol dianteiro
+              carRig.appendChild(this.createSVG('rect', {
+                x: '10', y: '-1', width: '3', height: '4', fill: '#fff3bf'
+              }));
+              // Rodas no chão
+              carRig.appendChild(this.createSVG('circle', {
+                cx: '-7', cy: '8', r: '4.5', fill: '#181a2f', stroke: '#ffd43b', 'stroke-width': '2'
+              }));
+              carRig.appendChild(this.createSVG('circle', {
+                cx: '7', cy: '8', r: '4.5', fill: '#181a2f', stroke: '#ffd43b', 'stroke-width': '2'
+              }));
+              spriteGroup.appendChild(carRig);
+
+              // --- MODO 3: ROBÔ TELEPORTE (flutua parado, teletransporta entre casas) ---
+              const tpRig = this.createSVG('g', { class: 'pawn-mode-3' });
+              tpRig.appendChild(this.createSVG('circle', {
+                cx: '0', cy: '-1', r: '14', fill: 'none', stroke: '#b197fc',
+                'stroke-width': '1.8', 'stroke-dasharray': '3 3'
+              }));
+              tpRig.appendChild(this.createSVG('polygon', {
+                class: 'pawn-body', points: '0,-13 10,-2 6,10 -6,10 -10,-2',
+                fill: p.color, stroke: '#ffffff', 'stroke-width': '2.2'
+              }));
+              tpRig.appendChild(this.createSVG('rect', {
+                x: '-4', y: '-6', width: '8', height: '4', fill: '#070d24'
+              }));
+              tpRig.appendChild(this.createSVG('rect', {
+                x: '-2', y: '-5', width: '4', height: '2', fill: '#ffd43b'
+              }));
+              spriteGroup.appendChild(tpRig);
+
+              g.appendChild(spriteGroup);
+
+              const title = this.createSVG('title');
+              g.appendChild(title);
+              this.boardPawnsLayer.appendChild(g);
+            }
+
+            // Deslocamento suave e visível até a casa atual
+            g.style.transition = isHopping
+              ? 'transform 0.5s cubic-bezier(0.25, 0.9, 0.3, 1)'
+              : 'transform 0.32s ease-out';
+            g.setAttribute('transform', `translate(${px}, ${py})`);
+            g.classList.toggle('moving-step', isHopping);
+
+            // Exibe apenas o visual correspondente ao robô (0, 1, 2 ou 3)
+            for (let m = 0; m < 4; m++) {
+              const elMode = g.querySelector(`.pawn-mode-${m}`);
+              if (elMode) {
+                elMode.setAttribute('display', mode === m ? 'inline' : 'none');
+              }
+            }
+
+            // Controla animação parada vs movimento para cada robô
+            const spriteRig = g.querySelector('.pawn-sprite-rig');
+            if (spriteRig) {
+              spriteRig.classList.remove(
+                'pawn-idle-float',
+                'pawn-anim-fly',
+                'pawn-anim-walk',
+                'pawn-anim-car',
+                'pawn-anim-teleport'
+              );
+              void g.getBBox();
+
+              if (isHopping) {
+                if (mode === 0) spriteRig.classList.add('pawn-anim-fly');
+                else if (mode === 1) spriteRig.classList.add('pawn-anim-walk');
+                else if (mode === 2) spriteRig.classList.add('pawn-anim-car');
+                else spriteRig.classList.add('pawn-anim-teleport');
+              } else if (mode === 0 || mode === 3) {
+                // Robô 1 (voador) e Robô 4 (teleporte) ficam flutuando quando parados
+                spriteRig.classList.add('pawn-idle-float');
+              }
+            }
+
+            const ring = g.querySelector('.pawn-turn-ring');
+            if (ring) {
+              ring.setAttribute('opacity', isCurrent ? '1' : '0');
+            }
+
+            g.querySelectorAll('.pawn-body').forEach((body) => {
+              body.setAttribute('fill', p.color);
+            });
+
+            const modeNames = ['Voador', 'Andante', 'Carro Rover', 'Teleporte'];
+            const title = g.querySelector('title');
+            if (title) {
+              title.textContent = `${p.name} (${modeNames[mode]}) — ${p.score} pts (Casa ${tile.number})`;
+            }
+          });
+        });
+
+        existingMap.forEach((el, id) => {
+          if (!activeIds.has(id)) el.remove();
+        });
+      }
+
+      /* =====================================================================
+         DADO VIRTUAL, MOVIMENTAÇÃO E CARTAS CÓSMICAS
+         ===================================================================== */
+      setDiceFace(value) {
+        const patterns = {
+          1: [4],
+          2: [2, 6],
+          3: [2, 4, 6],
+          4: [0, 2, 6, 8],
+          5: [0, 2, 4, 6, 8],
+          6: [0, 2, 3, 5, 6, 8]
+        };
+        const activeSet = new Set(patterns[value] || patterns[1]);
+        this.dicePips.forEach((pip, idx) => {
+          pip.classList.toggle('active', activeSet.has(idx));
+          pip.classList.toggle('red-pip', value === 1 && idx === 4);
+        });
+      }
+
+      sleep(ms) {
+        const factor = this.settings.fastSpeed ? 0.65 : 1;
+        return new Promise((resolve) => setTimeout(resolve, Math.max(90, ms * factor)));
+      }
+
+      async handleRollDice() {
+        if (this.isBusy) return;
+        this.isBusy = true;
+        this.btnRollDice.disabled = true;
+        this.audio.unlock();
+
+        const player = this.getCurrentPlayer();
+
+        // Verifica se o jogador perde a rodada
+        if (player.skipNextTurn) {
+          player.skipNextTurn = false;
+          this.audio.wrong();
+          this.addLog(`${player.name} perdeu a rodada devido a uma Falha Física anterior.`, 'bad');
+          this.diceResultLabel.textContent = 'TURNO PULADO';
+          this.diceHintLabel.textContent = `${player.name} recuperou os sistemas para o próximo turno.`;
+          await this.sleep(750);
+          this.advanceTurn();
+          return;
+        }
+
+        // Animação de rolagem do dado
+        this.diceBox.classList.add('rolling');
+        this.diceResultLabel.textContent = 'ROLANDO...';
+        let finalValue = 1;
+        const ticks = 9;
+        for (let t = 0; t < ticks; t++) {
+          finalValue = Math.floor(Math.random() * 6) + 1;
+          this.setDiceFace(finalValue);
+          this.audio.diceTick();
+          await this.sleep(75);
+        }
+        this.diceBox.classList.remove('rolling');
+        this.setDiceFace(finalValue);
+        this.diceResultLabel.textContent = `TIROU ${finalValue}!`;
+        this.diceHintLabel.textContent = `${player.name} avançando ${finalValue} casa(s)...`;
+        this.addLog(`${player.name} rolou ${finalValue} no dado.`);
+
+        // Explosão de partículas ao redor do dado
+        const rect = this.diceBox.getBoundingClientRect();
+        this.fx.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['#ffd43b', '#4dabf7', '#51cf66'], 16);
+
+        // Move casa por casa até o limite da Casa 30 (índice 29) em velocidade bem visível
+        const maxIndex = this.tiles.length - 1;
+        const targetPos = Math.min(maxIndex, player.pos + finalValue);
+
+        while (player.pos < targetPos) {
+          player.pos += 1;
+          this.audio.step(player.pos);
+          this.renderPawns(player.id);
+          this.updateBoardZoom();
+          const stepTile = this.tiles[player.pos];
+          const stepColors = player.id % 4 === 3
+            ? ['#b197fc', '#3bc9db', '#ffffff']
+            : [player.color, '#ffd43b'];
+          this.fx.spawnBurst(stepTile.x, stepTile.y, stepColors, player.id % 4 === 3 ? 11 : 6);
+          await this.sleep(620);
+        }
+
+        this.renderPawns(null);
+        this.renderGameUI();
+
+        // Condição de vitória ao alcançar a Estação Final (Casa 30)
+        if (player.pos >= maxIndex) {
+          await this.sleep(350);
+          this.triggerVictory(player);
+          return;
+        }
+
+        await this.resolveTileEffect(player, this.tiles[player.pos]);
+      }
+
+      async resolveTileEffect(player, tile) {
+        if (tile.type === 'blue') {
+          this.openQuestionModal(player, 'blue');
+        } else if (tile.type === 'yellow') {
+          this.openQuestionModal(player, 'yellow');
+        } else if (tile.type === 'purple') {
+          this.openQuestionModal(player, 'purple');
+        } else if (tile.type === 'green') {
+          // Casa Verde: Impulso Cósmico (+2 casas e +60 pontos)
+          this.audio.correct();
+          player.score += 60;
+          const jumpTo = Math.min(this.tiles.length - 1, player.pos + 2);
+          this.addLog(`Impulso Verde! ${player.name} ganhou +60 pts e avançou até a Casa ${jumpTo + 1}.`, 'good');
+
+          while (player.pos < jumpTo) {
+            player.pos += 1;
+            this.audio.step(player.pos);
+            this.renderPawns(player.id);
+            await this.sleep(580);
+          }
+          this.renderPawns(null);
+          this.renderGameUI();
+
+          if (player.pos >= this.tiles.length - 1) {
+            this.triggerVictory(player);
+            return;
+          }
+          await this.sleep(450);
+          this.advanceTurn();
+        } else if (tile.type === 'red') {
+          // Casa Vermelha: Falha Física (verifica escudo, senão recua 2 casas ou perde turno)
+          const shieldIdx = player.cards.findIndex((c) => c.id === 'shield');
+          if (shieldIdx !== -1) {
+            player.cards.splice(shieldIdx, 1);
+            this.audio.correct();
+            this.addLog(`Escudo Gravitacional ativado! ${player.name} bloqueou a Falha Física na Casa ${tile.number}.`, 'special');
+            this.renderGameUI();
+            await this.sleep(600);
+            this.advanceTurn();
+            return;
+          }
+
+          this.audio.wrong();
+          document.body.classList.add('screen-shake');
+          setTimeout(() => document.body.classList.remove('screen-shake'), 360);
+
+          if (tile.number % 2 === 0) {
+            player.skipNextTurn = true;
+            this.addLog(`Falha Física! ${player.name} perdeu a próxima rodada na Casa ${tile.number}.`, 'bad');
+          } else {
+            const backTo = Math.max(0, player.pos - 2);
+            this.addLog(`Falha Física! ${player.name} recuou da Casa ${tile.number} para a Casa ${backTo + 1}.`, 'bad');
+            while (player.pos > backTo) {
+              player.pos -= 1;
+              this.audio.step(player.pos);
+              this.renderPawns(player.id);
+              await this.sleep(560);
+            }
+            this.renderPawns(null);
+          }
+          this.renderGameUI();
+          await this.sleep(550);
+          this.advanceTurn();
+        } else {
+          this.advanceTurn();
+        }
+      }
+
+      useCosmicCard(playerIndex) {
+        const player = this.players[playerIndex];
+        if (!player || player.cards.length === 0 || this.isBusy) return;
+
+        const card = player.cards.shift();
+        if (card.id === 'boost' || card.id === 'warp') {
+          this.isBusy = true;
+          this.btnRollDice.disabled = true;
+          const stepAdvance = card.id === 'warp' ? 3 : 2;
+          const ptsGain = card.id === 'warp' ? 90 : 70;
+          player.score += ptsGain;
+          const target = Math.min(this.tiles.length - 1, player.pos + stepAdvance);
+          this.addLog(`${player.name} usou "${card.name}" (+${ptsGain} pts e +${stepAdvance} casas)!`, 'special');
+
+          (async () => {
+            while (player.pos < target) {
+              player.pos += 1;
+              this.audio.step(player.pos);
+              this.renderPawns(player.id);
+              await this.sleep(580);
+            }
+            this.renderPawns(null);
+            this.renderGameUI();
+            if (player.pos >= this.tiles.length - 1) {
+              this.triggerVictory(player);
+              return;
+            }
+            this.isBusy = false;
+            this.btnRollDice.disabled = false;
+          })();
+        } else if (card.id === 'points') {
+          player.score += 140;
+          this.addLog(`${player.name} usou "${card.name}" e somou +140 pontos!`, 'special');
+          this.renderGameUI();
+        } else {
+          // Escudo fica ativo e é devolvido para o topo se clicado manualmente
+          player.cards.unshift(card);
+          this.addLog(`${player.name} mantém "${card.name}" pronto para bloquear a próxima Falha Física.`, 'special');
+          this.renderGameUI();
+        }
+      }
+
+      /* =====================================================================
+         SISTEMA DE PERGUNTAS E RESPOSTAS
+         ===================================================================== */
+      pickQuestion(preferredType) {
+        const availableIndices = PHYSICS_QUESTIONS
+          .map((_, idx) => idx)
+          .filter((idx) => !this.usedQuestionIndices.has(idx));
+
+        if (availableIndices.length === 0) {
+          this.usedQuestionIndices.clear();
+          return this.pickQuestion(preferredType);
+        }
+
+        const matching = availableIndices.filter((idx) => PHYSICS_QUESTIONS[idx].type === preferredType);
+        const pool = matching.length > 0 ? matching : availableIndices;
+        const chosenIdx = pool[Math.floor(Math.random() * pool.length)];
+        this.usedQuestionIndices.add(chosenIdx);
+        return PHYSICS_QUESTIONS[chosenIdx];
+      }
+
+      openQuestionModal(player, tileType) {
+        const q = this.pickQuestion(tileType);
+        this.activeChallenge = { player, tileType, question: q, answered: false };
+
+        this.cardModalBox.className = `card-modal type-${tileType}`;
+        this.cardTypeTag.className = `card-type-tag tag-${tileType}`;
+
+        if (tileType === 'yellow') {
+          this.cardTypeTag.textContent = 'EXPERIMENTO DE FÍSICA';
+        } else if (tileType === 'purple') {
+          this.cardTypeTag.textContent = 'DESAFIO ESPECIAL';
+        } else {
+          this.cardTypeTag.textContent = 'DESAFIO DE FÍSICA';
+        }
+
+        this.cardTopicBadge.textContent = q.topic;
+        this.cardModalTitle.textContent = `ASTRONAUTA: ${player.name.toUpperCase()}`;
+        this.cardQuestionText.textContent = q.question;
+
+        this.cardFeedbackBox.classList.remove('active');
+        this.btnCardContinue.style.display = 'none';
+        this.cardOptionsList.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = `<span class="option-letter">[${letters[idx]}]</span><span>${optText}</span>`;
+          btn.addEventListener('click', () => this.handleAnswerSelection(idx, btn));
+          this.cardOptionsList.appendChild(btn);
+        });
+
+        this.modalChallenge.classList.add('active');
+      }
+
+      handleAnswerSelection(selectedIdx, clickedBtn) {
+        if (!this.activeChallenge || this.activeChallenge.answered) return;
+        this.activeChallenge.answered = true;
+
+        const { player, tileType, question } = this.activeChallenge;
+        const allBtns = Array.from(this.cardOptionsList.querySelectorAll('.option-btn'));
+        allBtns.forEach((b) => (b.disabled = true));
+
+        const isCorrect = selectedIdx === question.answer;
+        this.cardFeedbackBox.classList.add('active');
+        this.btnCardContinue.style.display = 'inline-flex';
+
+        if (isCorrect) {
+          clickedBtn.classList.add('correct');
+          this.audio.correct();
+
+          player.combo += 1;
+          const basePts = tileType === 'purple' ? 180 : tileType === 'yellow' ? 120 : 100;
+          const comboBonus = player.combo >= 2 ? (player.combo - 1) * 20 : 0;
+          const totalGain = basePts + comboBonus;
+          player.score += totalGain;
+
+          let extraMsg = '';
+          if (tileType === 'yellow') {
+            const randomCard = COSMIC_CARDS[Math.floor(Math.random() * COSMIC_CARDS.length)];
+            player.cards.push({ ...randomCard });
+            extraMsg = ` [NOVA CARTA CÓSMICA: "${randomCard.name}" — ${randomCard.desc}]`;
+          }
+
+          this.cardFeedbackTitle.textContent = `RESPOSTA CORRETA! +${totalGain} PTS`;
+          this.cardFeedbackTitle.className = 'feedback-title ok';
+          this.cardFeedbackDesc.textContent = `${question.explanation}${extraMsg}`;
+          this.addLog(`${player.name} acertou (${question.topic}) e ganhou +${totalGain} pts!`, 'good');
+
+          this.fx.spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, ['#51cf66', '#ffd43b', '#3bc9db'], 28);
+        } else {
+          clickedBtn.classList.add('wrong');
+          if (allBtns[question.answer]) {
+            allBtns[question.answer].classList.add('correct');
+          }
+          this.audio.wrong();
+
+          player.combo = 0;
+          const penaltyPts = tileType === 'purple' ? 50 : 25;
+          player.score = Math.max(0, player.score - penaltyPts);
+
+          // Consequência adicional se errar em Desafio Especial ou recuar 1 casa se estiver além da casa 2
+          let extraPen = '';
+          if (player.pos > 1) {
+            player.pos -= 1;
+            extraPen = ` Recuou para a Casa ${player.pos + 1}.`;
+          }
+
+          this.cardFeedbackTitle.textContent = `RESPOSTA INCORRETA (-${penaltyPts} PTS)`;
+          this.cardFeedbackTitle.className = 'feedback-title fail';
+          this.cardFeedbackDesc.textContent = `${question.explanation}${extraPen}`;
+          this.addLog(`${player.name} errou em ${question.topic} (-${penaltyPts} pts).${extraPen}`, 'bad');
+        }
+
+        this.renderGameUI();
+      }
+
+      closeChallengeAndAdvanceTurn() {
+        this.modalChallenge.classList.remove('active');
+        this.activeChallenge = null;
+        this.advanceTurn();
+      }
+
+      advanceTurn() {
+        this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.length;
+        this.isBusy = false;
+        this.btnRollDice.disabled = false;
+
+        const nextP = this.getCurrentPlayer();
+        this.diceResultLabel.textContent = 'DADO PRONTO';
+        this.diceHintLabel.textContent = nextP.skipNextTurn
+          ? `${nextP.name} terá o turno pulado.`
+          : `Vez de ${nextP.name}.`;
+
+        this.renderGameUI();
+      }
+
+      /* =====================================================================
+         TELA DE VITÓRIA
+         ===================================================================== */
+      triggerVictory(winner) {
+        this.isBusy = false;
+        this.audio.victory();
+        this.fx.spawnConfetti(90);
+
+        document.getElementById('victory-winner-name').textContent = `VENCEDOR: ${winner.name.toUpperCase()}`;
+        document.getElementById('victory-winner-score').textContent = `PONTUAÇÃO FINAL: ${winner.score} PTS`;
+
+        const sorted = [...this.players].sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return b.pos - a.pos;
+        });
+
+        const podium = document.getElementById('victory-podium-list');
+        podium.innerHTML = '';
+
+        sorted.forEach((p, idx) => {
+          const item = document.createElement('div');
+          item.className = `podium-item ${idx === 0 ? 'first' : ''}`;
+          item.innerHTML = `
+            <span><strong style="color:#ffd43b;">#${idx + 1}</strong> <span style="color:${p.color};">■</span> ${p.name} (Casa ${p.pos + 1})</span>
+            <strong style="font-family:var(--pixel-font); font-size:0.65rem; color:#ffd43b;">${p.score} PTS</strong>
+          `;
+          podium.appendChild(item);
+        });
+
+        this.addLog(`VITÓRIA! ${winner.name} alcançou a Estação Final com ${winner.score} pontos!`, 'special');
+        this.showScreen('victory');
+      }
+
+      /* =====================================================================
+         LOOP DE ANIMAÇÃO PRINCIPAL
+         ===================================================================== */
+      startLoop() {
+        const tick = () => {
+          this.fx.updateAndRender();
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+
+    // Inicialização segura ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      window.fisicaQuestGame = new FisicaQuestGame();
+    });
+  </script>
+</body>
+</html>
