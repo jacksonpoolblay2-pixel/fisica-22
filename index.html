@@ -4,14 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FÍSICA QUEST — A Jornada Pelo Universo</title>
-  <!-- Fontes Pixel Art Clássicas 16-bit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================================
-       1. VARIÁVEIS E IDENTIDADE VISUAL 16-BIT ESPACIAL
-       ========================================================================= */
     :root {
       --bg-space-deep: #050816;
       --bg-space-mid: #0b132b;
@@ -21,17 +17,11 @@
       --border-highlight: #a5b4fc;
       --border-dark: #1a2554;
 
-      /* Cores Temáticas das Casas & Jogadores */
       --tile-blue: #1c7ed6;
-      --tile-blue-hi: #4dabf7;
       --tile-yellow: #f59f00;
-      --tile-yellow-hi: #ffd43b;
       --tile-green: #2b8a3e;
-      --tile-green-hi: #51cf66;
       --tile-red: #c92a2a;
-      --tile-red-hi: #ff6b6b;
       --tile-purple: #7048e8;
-      --tile-purple-hi: #b197fc;
       --tile-start: #0ca678;
       --tile-end: #e67700;
 
@@ -61,7 +51,6 @@
       overflow: hidden;
     }
 
-    /* Tremor suave para eventos de Falha Física */
     @keyframes screenShake16Bit {
       0%, 100% { transform: translate(0, 0); }
       20% { transform: translate(-5px, 3px); }
@@ -74,9 +63,6 @@
       animation: screenShake16Bit 0.34s steps(2);
     }
 
-    /* =========================================================================
-       2. FUNDO ESPACIAL PARALLAX & OVERLAY CRT RETRÔ
-       ========================================================================= */
     #space-bg-canvas {
       position: fixed;
       inset: 0;
@@ -113,9 +99,6 @@
       opacity: 0;
     }
 
-    /* =========================================================================
-       3. COMPONENTES RETRO PIXEL ART (BORDAS CHANFRADAS, BOTÕES, JANELAS)
-       ========================================================================= */
     .pixel-box {
       background: var(--bg-panel);
       border: 4px solid var(--border-light);
@@ -219,9 +202,6 @@
       border-width: 3px;
     }
 
-    /* =========================================================================
-       4. GERENCIAMENTO DE TELAS (SCREENS)
-       ========================================================================= */
     .screen {
       position: fixed;
       inset: 0;
@@ -244,9 +224,6 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* =========================================================================
-       5. TELA 1: MENU PRINCIPAL
-       ========================================================================= */
     .menu-container {
       max-width: 740px;
       width: 100%;
@@ -325,9 +302,6 @@
       opacity: 0.92;
     }
 
-    /* =========================================================================
-       6. TELA 2: CONFIGURAÇÃO DA PARTIDA
-       ========================================================================= */
     .setup-card {
       max-width: 820px;
       width: 100%;
@@ -455,9 +429,6 @@
       flex-wrap: wrap;
     }
 
-    /* =========================================================================
-       7. TELA 3: TABULEIRO E INTERFACE DA PARTIDA
-       ========================================================================= */
     #screen-game {
       padding: 8px;
       justify-content: stretch;
@@ -474,7 +445,6 @@
       margin: 0 auto;
     }
 
-    /* Área Esquerda: Tabuleiro Espacial */
     .board-viewport {
       position: relative;
       display: flex;
@@ -568,7 +538,6 @@
       white-space: nowrap;
     }
 
-    /* Peões dos Astronautas sobre o Tabuleiro */
     .pawn-token {
       cursor: pointer;
     }
@@ -661,7 +630,6 @@
       animation: jetFlameFlick 0.16s infinite;
     }
 
-    /* Painel Lateral Direito */
     .game-sidebar {
       display: flex;
       flex-direction: column;
@@ -717,7 +685,6 @@
       padding: 2px 6px;
     }
 
-    /* Área do Dado Virtual */
     .dice-panel {
       padding: 10px;
       display: flex;
@@ -801,7 +768,6 @@
       line-height: 1.15;
     }
 
-    /* Placar dos Jogadores + Cartas Cósmicas */
     .scoreboard-panel {
       padding: 9px 10px;
       display: flex;
@@ -904,7 +870,60 @@
       padding: 2px 5px;
     }
 
-    /* Histórico das Últimas Jogadas */
+    .sabotage-panel {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sabotage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .sabotage-btn {
+      font-family: var(--pixel-font);
+      font-size: 0.48rem;
+      line-height: 1.25;
+      padding: 7px 5px;
+      background: #3b1325;
+      border: 2px solid #ff8787;
+      color: #ffe3e3;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    .sabotage-btn:hover:not(:disabled) {
+      filter: brightness(1.2);
+      transform: translateY(-1px);
+      border-color: #ffd43b;
+    }
+
+    .sabotage-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      filter: grayscale(0.6);
+    }
+
+    .sabotage-target-select {
+      width: 100%;
+      background: #050816;
+      border: 2px solid #ff6b6b;
+      color: #ffffff;
+      font-family: var(--retro-body);
+      font-size: 1.2rem;
+      padding: 4px 8px;
+      outline: none;
+    }
+
     .log-panel {
       padding: 9px 10px;
       flex: 1;
@@ -936,9 +955,6 @@
     .log-entry.bad { border-left-color: #ff6b6b; color: #ffe3e3; }
     .log-entry.special { border-left-color: #ffd43b; color: #fff3bf; }
 
-    /* =========================================================================
-       8. JANELA MODAL DE CARTA / DESAFIO DE FÍSICA (SEM ESCONDER TABULEIRO)
-       ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1091,9 +1107,6 @@
     .feedback-title.ok { color: #69db7c; }
     .feedback-title.fail { color: #ff8787; }
 
-    /* =========================================================================
-       9. TELAS SECUNDÁRIAS: COMO JOGAR, SOBRE, CONFIGURAÇÕES, VITÓRIA
-       ========================================================================= */
     .info-modal-card {
       max-width: 680px;
       width: 100%;
@@ -1130,7 +1143,6 @@
       font-size: 1.38rem;
     }
 
-    /* Tela de Vitória */
     .victory-card {
       max-width: 660px;
       width: 100%;
@@ -1186,9 +1198,6 @@
       background: #1b2854;
     }
 
-    /* =========================================================================
-       10. RESPONSIVIDADE (DESKTOP, TABLET E CELULAR)
-       ========================================================================= */
     @media (max-width: 980px) {
       html, body {
         overflow: auto;
@@ -1241,23 +1250,14 @@
   </style>
 </head>
 <body>
-  <!-- Fundo Espacial Animado em Camadas -->
   <canvas id="space-bg-canvas"></canvas>
-
-  <!-- Canvas de Partículas, Confetes e Efeitos Visuais 16-Bit -->
   <canvas id="fx-canvas"></canvas>
-
-  <!-- Scanlines Retrô Opcionais -->
   <div id="crt-overlay" class="crt-overlay"></div>
 
-  <!-- =======================================================================
-       TELA 1: MENU PRINCIPAL
-       ======================================================================= -->
   <section id="screen-menu" class="screen active" aria-label="Menu Principal">
     <div class="menu-container">
       <div class="logo-wrapper">
         <div class="menu-art-strip">
-          <!-- Foguete Pixel Art SVG -->
           <svg class="floating-sprite" width="54" height="54" viewBox="0 0 16 16" aria-hidden="true">
             <rect x="7" y="1" width="2" height="2" fill="#ff6b6b"/>
             <rect x="6" y="3" width="4" height="2" fill="#f8f9fa"/>
@@ -1271,7 +1271,6 @@
             <rect x="9" y="12" width="1" height="3" fill="#ff922b"/>
           </svg>
 
-          <!-- Planeta com Anéis Pixel Art SVG -->
           <svg class="floating-sprite delay-1" width="62" height="62" viewBox="0 0 16 16" aria-hidden="true">
             <rect x="5" y="3" width="6" height="2" fill="#9775fa"/>
             <rect x="4" y="5" width="8" height="6" fill="#7950f2"/>
@@ -1283,7 +1282,6 @@
             <rect x="12" y="9" width="1" height="1" fill="#ffe066"/>
           </svg>
 
-          <!-- Astronauta Pixel Art SVG -->
           <svg class="floating-sprite delay-2" width="54" height="54" viewBox="0 0 16 16" aria-hidden="true">
             <rect x="5" y="1" width="6" height="5" fill="#f8f9fa"/>
             <rect x="6" y="2" width="4" height="3" fill="#22b8cf"/>
@@ -1314,9 +1312,6 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       TELA 2: CONFIGURAÇÃO DA PARTIDA
-       ======================================================================= -->
   <section id="screen-setup" class="screen" aria-label="Configuração da Partida">
     <div class="pixel-box setup-card">
       <h2 class="section-title">CONFIGURAR EXPEDIÇÃO</h2>
@@ -1339,12 +1334,8 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       TELA 3: TABULEIRO E INTERFACE DA PARTIDA
-       ======================================================================= -->
   <section id="screen-game" class="screen" aria-label="Tabuleiro da Partida">
     <div class="game-layout">
-      <!-- Coluna Esquerda: Tabuleiro Serpenteado de 30 Casas -->
       <div class="pixel-box board-viewport">
         <div class="board-top-bar">
           <div class="board-legend">
@@ -1383,14 +1374,12 @@
         </div>
       </div>
 
-      <!-- Coluna Direita: Controles, Dado, Placar e Histórico -->
       <aside class="game-sidebar">
         <div class="sidebar-top-actions">
           <button type="button" id="btn-game-menu" class="pixel-btn btn-sm">☰ MENU</button>
           <button type="button" id="btn-game-restart" class="pixel-btn btn-sm btn-red">↻ REINICIAR</button>
         </div>
 
-        <!-- Painel do Jogador Atual -->
         <div class="pixel-box turn-banner">
           <span class="turn-label">TURNO ATUAL</span>
           <div id="current-turn-name" class="turn-player-name">ASTRONAUTA 1</div>
@@ -1400,7 +1389,6 @@
           </div>
         </div>
 
-        <!-- Dado Virtual -->
         <div class="pixel-box dice-panel">
           <div class="dice-stage">
             <div id="dice-box" class="dice-box" title="Clique para lançar o dado" role="button" tabindex="0" aria-label="Dado de 6 lados">
@@ -1422,13 +1410,30 @@
           <button type="button" id="btn-roll-dice" class="pixel-btn btn-gold" style="width:100%;">🎲 ROLAR DADO</button>
         </div>
 
-        <!-- Placar e Cartas Cósmicas -->
         <div class="pixel-box scoreboard-panel">
           <div class="panel-mini-title">TRIPULAÇÃO & PONTOS</div>
           <div id="scoreboard-list" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
 
-        <!-- Histórico das Últimas Jogadas -->
+        <div class="pixel-box sabotage-panel">
+          <div class="panel-mini-title" style="color:#ff8787;">⚡ SABOTAR RIVAL (COM PONTOS)</div>
+          <select id="sabotage-target-select" class="sabotage-target-select" aria-label="Escolher jogador para sabotar"></select>
+          <div class="sabotage-grid">
+            <button type="button" id="btn-sabotage-back1" class="sabotage-btn">
+              <span>-1 CASA</span>
+              <span style="color:#ffd43b;">150 PTS</span>
+            </button>
+            <button type="button" id="btn-sabotage-skip1" class="sabotage-btn">
+              <span>SEM JOGAR</span>
+              <span style="color:#ffd43b;">200 PTS</span>
+            </button>
+            <button type="button" id="btn-sabotage-back3" class="sabotage-btn">
+              <span>-3 CASAS</span>
+              <span style="color:#ffd43b;">300 PTS</span>
+            </button>
+          </div>
+        </div>
+
         <div class="pixel-box log-panel">
           <div class="panel-mini-title">DIÁRIO DE BORDO</div>
           <div id="game-log-list" class="log-list"></div>
@@ -1437,9 +1442,6 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       JANELA MODAL: CARTA DE DESAFIO / EXPERIMENTO / EVENTO
-       ======================================================================= -->
   <div id="modal-challenge" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
     <div id="card-modal-box" class="card-modal type-blue">
       <div class="card-header">
@@ -1459,9 +1461,6 @@
     </div>
   </div>
 
-  <!-- =======================================================================
-       MODAIS SECUNDÁRIOS: COMO JOGAR, SOBRE O JOGO, CONFIGURAÇÕES
-       ======================================================================= -->
   <div id="modal-howto" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="pixel-box info-modal-card">
       <h2 class="section-title">COMO JOGAR</h2>
@@ -1533,9 +1532,6 @@
     </div>
   </div>
 
-  <!-- =======================================================================
-       TELA 4: TELA DE VITÓRIA
-       ======================================================================= -->
   <section id="screen-victory" class="screen" aria-label="Tela de Vitória">
     <div class="pixel-box victory-card">
       <svg class="floating-sprite" width="72" height="72" viewBox="0 0 16 16" aria-hidden="true">
@@ -1561,9 +1557,6 @@
   </section>
 
   <script>
-    /* =======================================================================
-       MÓDULO 1: ÁUDIO 16-BIT SINTETIZADO (WEB AUDIO API SEM ARQUIVOS EXTERNOS)
-       ======================================================================= */
     class RetroAudioEngine {
       constructor() {
         this.ctx = null;
@@ -1602,13 +1595,8 @@
         } catch (_) {}
       }
 
-      click() {
-        this.playTone(520, 0.05, 'square', 0.05);
-      }
-
-      diceTick() {
-        this.playTone(260 + Math.random() * 240, 0.045, 'square', 0.045);
-      }
+      click() { this.playTone(520, 0.05, 'square', 0.05); }
+      diceTick() { this.playTone(260 + Math.random() * 240, 0.045, 'square', 0.045); }
 
       step(stepIndex = 0) {
         const scale = [330, 392, 440, 523, 587, 659];
@@ -1634,9 +1622,6 @@
       }
     }
 
-    /* =======================================================================
-       MÓDULO 2: FUNDO ESPACIAL PARALLAX & SISTEMA DE PARTÍCULAS 16-BIT
-       ======================================================================= */
     class SpaceAndFXRenderer {
       constructor(bgCanvas, fxCanvas) {
         this.bgCanvas = bgCanvas;
@@ -1689,8 +1674,7 @@
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
           const speed = 1.6 + Math.random() * 4.2;
           this.particles.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 1.2,
             size: Math.random() < 0.5 ? 5 : 7,
@@ -1748,7 +1732,6 @@
         const ctx = this.bgCtx;
         ctx.clearRect(0, 0, this.width, this.height);
 
-        // Gradiente espacial profundo
         const grad = ctx.createLinearGradient(0, 0, 0, this.height);
         grad.addColorStop(0, '#040714');
         grad.addColorStop(0.55, '#091129');
@@ -1756,7 +1739,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, this.width, this.height);
 
-        // Nebulosas pixeladas suaves
         ctx.save();
         ctx.globalAlpha = 0.14;
         ctx.fillStyle = '#5f3dc4';
@@ -1770,7 +1752,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Estrelas cintilantes
         for (const s of this.stars) {
           s.x -= s.speed;
           if (s.x < -10) {
@@ -1784,7 +1765,6 @@
         }
         ctx.globalAlpha = 1;
 
-        // Planetas decorativos
         const p1x = this.width * 0.11;
         const p1y = this.height * 0.18 + Math.sin(this.time * 0.7) * 6;
         this.drawPixelPlanet(ctx, p1x, p1y, 22, '#f59f00', '#b45309', '#ffe066');
@@ -1793,7 +1773,6 @@
         const p2y = this.height * 0.22 + Math.cos(this.time * 0.6) * 7;
         this.drawPixelPlanet(ctx, p2x, p2y, 18, '#3bc9db', '#1864ab');
 
-        // Estrela cadente ocasional
         if (!this.shootingStar && Math.random() < 0.004) {
           this.shootingStar = {
             x: Math.random() * this.width * 0.7 + this.width * 0.2,
@@ -1818,7 +1797,6 @@
           if (st.life <= 0) this.shootingStar = null;
         }
 
-        // Partículas em primeiro plano
         const fctx = this.fxCtx;
         fctx.clearRect(0, 0, this.width, this.height);
         for (let i = this.particles.length - 1; i >= 0; i--) {
@@ -1839,458 +1817,56 @@
       }
     }
 
-    /* =======================================================================
-       MÓDULO 3: BANCO DE 42 QUESTÕES DE FÍSICA & EXPERIMENTOS + CARTAS CÓSMICAS
-       ======================================================================= */
     const PHYSICS_QUESTIONS = [
-      // MRU & Velocidade Média
-      {
-        type: 'blue',
-        topic: 'VELOCIDADE MÉDIA',
-        question: 'Um rover percorre 120 km em 2 horas em linha reta. Qual foi sua velocidade média?',
-        options: ['40 km/h', '60 km/h', '120 km/h', '240 km/h'],
-        answer: 1,
-        explanation: 'Velocidade média é v = Δs / Δt = 120 km / 2 h = 60 km/h.'
-      },
-      {
-        type: 'blue',
-        topic: 'MRU',
-        question: 'No Movimento Retilíneo Uniforme (MRU), o que caracteriza a velocidade de um corpo?',
-        options: ['Aumenta sempre', 'Diminui sempre', 'Permanece constante', 'É sempre zero'],
-        answer: 2,
-        explanation: 'No MRU, o móvel percorre espaços iguais em intervalos de tempo iguais, logo a velocidade é constante.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: TRILHO DE AR',
-        question: 'Em um trilho de ar sem atrito, um carrinho se move 1,5 m a cada 0,5 s. Qual é sua velocidade?',
-        options: ['0,75 m/s', '1,0 m/s', '3,0 m/s', '5,0 m/s'],
-        answer: 2,
-        explanation: 'v = Δs / Δt = 1,5 m / 0,5 s = 3,0 m/s.'
-      },
-      {
-        type: 'blue',
-        topic: 'VELOCIDADE MÉDIA',
-        question: 'Uma sonda espacial viaja 900 km em 15 minutos. Qual é essa velocidade em km/h?',
-        options: ['60 km/h', '1.800 km/h', '3.600 km/h', '13.500 km/h'],
-        answer: 2,
-        explanation: '15 minutos correspondem a 0,25 h. Assim, v = 900 / 0,25 = 3.600 km/h.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: CRONÔMETRO',
-        question: 'Ao cronometrar dois pulsos de laser a 300 m de distância em 1 microssegundo (10⁻⁶ s), o que se observa?',
-        options: ['Velocidade muito alta', 'Repouso absoluto', 'Aceleração negativa', 'Queda livre'],
-        answer: 0,
-        explanation: 'Dividir uma distância mensurável por um intervalo de tempo minúsculo revela uma velocidade muito elevada.'
-      },
-      {
-        type: 'blue',
-        topic: 'MRU',
-        question: 'Se um foguete em MRU mantém velocidade de 12 km/s por 10 segundos, que distância percorre?',
-        options: ['12 km', '22 km', '120 km', '1.200 km'],
-        answer: 2,
-        explanation: 'Δs = v · Δt = 12 km/s · 10 s = 120 km.'
-      },
-
-      // MRUV & Aceleração
-      {
-        type: 'blue',
-        topic: 'ACELERAÇÃO',
-        question: 'Um veículo sai do repouso e atinge 20 m/s em 4 segundos de forma uniforme. Qual é sua aceleração?',
-        options: ['2 m/s²', '5 m/s²', '16 m/s²', '80 m/s²'],
-        answer: 1,
-        explanation: 'a = Δv / Δt = (20 - 0) / 4 = 5 m/s².'
-      },
-      {
-        type: 'blue',
-        topic: 'MRUV',
-        question: 'No Movimento Retilíneo Uniformemente Variado (MRUV), qual grandeza permanece constante?',
-        options: ['A posição', 'A aceleração', 'A força resultante nula', 'A energia potencial'],
-        answer: 1,
-        explanation: 'No MRUV, a aceleração escalar é constante e diferente de zero.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: RAMPA INCLINADA',
-        question: 'Uma esfera desce uma rampa inclinada ganhando 3 m/s de velocidade a cada segundo. Isso indica:',
-        options: ['MRU', 'MRUV acelerado', 'MRUV retardado', 'Equilíbrio estático'],
-        answer: 1,
-        explanation: 'A velocidade aumenta uniformemente a cada segundo, caracterizando MRUV acelerado com a = 3 m/s².'
-      },
-      {
-        type: 'blue',
-        topic: 'ACELERAÇÃO',
-        question: 'Um carro freia reduzindo sua velocidade de 30 m/s para 10 m/s em 5 s. Qual é a aceleração média?',
-        options: ['-4 m/s²', '+4 m/s²', '-20 m/s²', '2 m/s²'],
-        answer: 0,
-        explanation: 'a = (10 - 30) / 5 = -20 / 5 = -4 m/s² (sinal negativo indica frenagem).'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO MRUV',
-        question: 'Um foguete parte do repouso com aceleração constante de 8 m/s². Qual velocidade atinge após 6 segundos?',
-        options: ['14 m/s', '24 m/s', '48 m/s', '64 m/s'],
-        answer: 2,
-        explanation: 'v = v₀ + a · t = 0 + 8 · 6 = 48 m/s.'
-      },
-
-      // Leis de Newton & Força e Movimento
-      {
-        type: 'blue',
-        topic: '1ª LEI DE NEWTON',
-        question: 'A 1ª Lei de Newton, também chamada de Princípio da Inércia, afirma que um corpo tende a:',
-        options: [
-          'Parar sempre após 5 segundos',
-          'Manter seu estado de repouso ou MRU sem força resultante',
-          'Acelerar mesmo sem forças',
-          'Seguir apenas trajetórias circulares'
-        ],
-        answer: 1,
-        explanation: 'Na ausência de força resultante externa, um corpo em repouso permanece em repouso e em movimento mantém MRU.'
-      },
-      {
-        type: 'blue',
-        topic: '2ª LEI DE NEWTON',
-        question: 'Qual é a força resultante sobre um bloco de 4 kg que adquire aceleração de 3 m/s²?',
-        options: ['1,33 N', '7 N', '12 N', '24 N'],
-        answer: 2,
-        explanation: 'Pela 2ª Lei de Newton, F = m · a = 4 kg · 3 m/s² = 12 N.'
-      },
-      {
-        type: 'blue',
-        topic: '3ª LEI DE NEWTON',
-        question: 'Quando um astronauta empurra uma cápsula no espaço, a cápsula exerce sobre ele uma força:',
-        options: [
-          'Menor e no mesmo sentido',
-          'Igual em módulo, mesma direção e sentido oposto',
-          'Nula por falta de ar',
-          'Maior apenas se a cápsula for pesada'
-        ],
-        answer: 1,
-        explanation: 'Pela 3ª Lei de Newton (ação e reação), as forças têm mesma intensidade e direção, mas sentidos opostos.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: DINAMÔMETRO',
-        question: 'Se aplicarmos o dobro da força resultante sobre o mesmo carrinho (massa constante), sua aceleração:',
-        options: ['Cai pela metade', 'Dobra', 'Permanece igual', 'Torna-se zero'],
-        answer: 1,
-        explanation: 'Como F = m · a e m é constante, a aceleração é diretamente proporcional à força (dobra).'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: FOGUETE DE ÁGUA',
-        question: 'Um foguete de garrafa PET sobe quando a água e o ar são expelidos para baixo. Qual princípio explica a subida?',
-        options: ['Ação e reação (3ª Lei)', 'Refração da luz', 'Dilatação térmica', 'Indução magnética'],
-        answer: 0,
-        explanation: 'O foguete empurra a massa para baixo e recebe reação para cima.'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO DE NEWTON',
-        question: 'Uma força de 30 N atua sobre um corpo de 6 kg. Se a massa dobrar mantendo os 30 N, a nova aceleração será:',
-        options: ['10 m/s²', '5 m/s²', '2,5 m/s²', '2 m/s²'],
-        answer: 2,
-        explanation: 'Com 6 kg, a = 30/6 = 5 m/s². Dobrando a massa para 12 kg, a = 30/12 = 2,5 m/s².'
-      },
-      {
-        type: 'blue',
-        topic: 'FORÇA E MOVIMENTO',
-        question: 'O que acontece quando as forças que puxam uma caixa para a esquerda e para a direita têm o mesmo módulo?',
-        options: [
-          'A força resultante é nula',
-          'A caixa acelera para a direita',
-          'A massa da caixa aumenta',
-          'Surge gravidade artificial'
-        ],
-        answer: 0,
-        explanation: 'Forças opostas de mesma intensidade se cancelam, deixando a força resultante igual a zero.'
-      },
-
-      // Gravidade
-      {
-        type: 'blue',
-        topic: 'GRAVITAÇÃO',
-        question: 'O que mantém os planetas em órbita ao redor do Sol?',
-        options: ['Magnetismo do vácuo', 'Força gravitacional', 'Pressão atmosférica', 'Resistência do ar'],
-        answer: 1,
-        explanation: 'A atração gravitacional entre o Sol e os planetas fornece a força que mantém as órbitas.'
-      },
-      {
-        type: 'blue',
-        topic: 'MASSA X PESO',
-        question: 'Um astronauta viaja da Terra para a Lua (onde a gravidade é menor). O que acontece com sua MASSA e seu PESO?',
-        options: [
-          'Ambos diminuem',
-          'A massa não muda e o peso diminui',
-          'A massa diminui e o peso não muda',
-          'Ambos aumentam'
-        ],
-        answer: 1,
-        explanation: 'Massa mede quantidade de matéria (constante); peso é P = m · g e diminui onde g é menor.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: QUEDA NO VÁCUO',
-        question: 'No vácuo, uma pena e uma esfera de chumbo são soltas da mesma altura. Qual chega primeiro ao solo?',
-        options: ['A esfera de chumbo', 'A pena', 'Chegam juntas', 'Nenhuma cai'],
-        answer: 2,
-        explanation: 'Sem resistência do ar, todos os corpos em queda livre têm a mesma aceleração gravitacional.'
-      },
-      {
-        type: 'blue',
-        topic: 'GRAVIDADE',
-        question: 'Considerando g ≈ 10 m/s², qual é o peso de um robô de 15 kg na superfície da Terra?',
-        options: ['1,5 N', '15 N', '25 N', '150 N'],
-        answer: 3,
-        explanation: 'Peso P = m · g = 15 kg · 10 m/s² = 150 N.'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO GRAVITACIONAL',
-        question: 'Se a distância entre dois corpos celestes dobrar, como fica a força gravitacional entre eles?',
-        options: ['Dobra', 'Fica 4 vezes menor', 'Fica 2 vezes menor', 'Quadruplica'],
-        answer: 1,
-        explanation: 'Pela Lei da Gravitação Universal, a força é inversamente proporcional ao quadrado da distância (1/2² = 1/4).'
-      },
-
-      // Energia Cinética, Potencial e Transformações de Energia
-      {
-        type: 'blue',
-        topic: 'ENERGIA CINÉTICA',
-        question: 'A energia cinética de um corpo em movimento depende diretamente de:',
-        options: [
-          'Apenas da cor do corpo',
-          'Massa e velocidade ao quadrado',
-          'Temperatura e pressão',
-          'Altura e densidade do fluido'
-        ],
-        answer: 1,
-        explanation: 'Energia cinética é Ec = (m · v²) / 2, dependendo da massa e do quadrado da velocidade.'
-      },
-      {
-        type: 'blue',
-        topic: 'ENERGIA POTENCIAL',
-        question: 'Um satélite ou objeto elevado a uma altura h em relação ao solo possui principalmente:',
-        options: [
-          'Energia potencial gravitacional',
-          'Energia térmica apenas',
-          'Energia sonora',
-          'Zero energia mecânica'
-        ],
-        answer: 0,
-        explanation: 'A energia potencial gravitacional depende da posição em altura: Epg = m · g · h.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: PÊNDULO',
-        question: 'No ponto mais alto da oscilação de um pêndulo simples (instante de inversão), o que ocorre?',
-        options: [
-          'Energia cinética é máxima',
-          'Energia potencial é máxima e velocidade é nula',
-          'A massa zera',
-          'Não há gravidade'
-        ],
-        answer: 1,
-        explanation: 'No ponto mais alto, a altura é máxima (Epg máxima) e o pêndulo para momentaneamente antes de voltar.'
-      },
-      {
-        type: 'blue',
-        topic: 'TRANSFORMAÇÕES DE ENERGIA',
-        question: 'Em um painel solar em órbita, ocorre qual transformação principal de energia?',
-        options: [
-          'Luminosa em elétrica',
-          'Térmica em nuclear',
-          'Sonora em mecânica',
-          'Elástica em gravitacional'
-        ],
-        answer: 0,
-        explanation: 'Células fotovoltaicas convertem energia luminosa da luz solar em energia elétrica.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: MOLA COMPRIMIDA',
-        question: 'Ao comprimir uma mola e soltar um carrinho, qual transformação de energia acontece?',
-        options: [
-          'Energia potencial elástica em cinética',
-          'Energia química em gravitacional',
-          'Energia elétrica em magnética',
-          'Energia nuclear em térmica'
-        ],
-        answer: 0,
-        explanation: 'A energia armazenada na deformação da mola impulsiona o carrinho, virando energia cinética.'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO DE ENERGIA',
-        question: 'Um corpo de 2 kg atinge velocidade de 4 m/s. Qual é sua energia cinética?',
-        options: ['8 J', '16 J', '32 J', '4 J'],
-        answer: 1,
-        explanation: 'Ec = (m · v²) / 2 = (2 · 4²) / 2 = (2 · 16) / 2 = 16 Joules.'
-      },
-      {
-        type: 'blue',
-        topic: 'CONSERVAÇÃO DE ENERGIA',
-        question: 'Pelo Princípio da Conservação da Energia, a energia total de um sistema isolado:',
-        options: [
-          'É criada do nada constantemente',
-          'Pode se transformar, mas não é criada nem destruída',
-          'Sempre vira calor instantaneamente',
-          'Desaparece no vácuo'
-        ],
-        answer: 1,
-        explanation: 'A energia se transforma de uma forma para outra, conservando-se em um sistema isolado.'
-      },
-      {
-        type: 'blue',
-        topic: 'TRANSFORMAÇÕES DE ENERGIA',
-        question: 'Em um motor elétrico de uma sonda, ocorre principalmente a transformação de:',
-        options: [
-          'Energia elétrica em energia mecânica',
-          'Energia luminosa em química',
-          'Energia potencial em massa',
-          'Som em gravidade'
-        ],
-        answer: 0,
-        explanation: 'Motores elétricos convertem energia elétrica em movimento (energia mecânica).'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO ENERGIA POTENCIAL',
-        question: 'Qual a energia potencial gravitacional de um pacote de 5 kg a 6 m de altura (g = 10 m/s²)?',
-        options: ['30 J', '110 J', '300 J', '600 J'],
-        answer: 2,
-        explanation: 'Epg = m · g · h = 5 · 10 · 6 = 300 Joules.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: ATRITO E CALOR',
-        question: 'Esfregando as mãos rapidamente uma na outra, parte da energia mecânica vira:',
-        options: ['Energia térmica', 'Energia gravitacional', 'Energia nuclear', 'Ondas de rádio'],
-        answer: 0,
-        explanation: 'O atrito dissipa energia mecânica aumentando a temperatura (energia térmica).'
-      },
-      {
-        type: 'blue',
-        topic: 'FORÇA E MOVIMENTO',
-        question: 'Qual grandeza mede a tendência de um corpo resistir a mudanças em seu estado de movimento?',
-        options: ['Velocidade', 'Inércia (massa)', 'Pressão', 'Frequência'],
-        answer: 1,
-        explanation: 'A inércia está associada à massa do corpo: quanto maior a massa, maior a resistência à aceleração.'
-      },
-      {
-        type: 'blue',
-        topic: 'VELOCIDADE MÉDIA',
-        question: 'Se um ônibus espacial percorre 450 km em 1,5 hora, qual é sua velocidade média?',
-        options: ['200 km/h', '300 km/h', '450 km/h', '675 km/h'],
-        answer: 1,
-        explanation: 'v = 450 km / 1,5 h = 300 km/h.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: ALAVANCA',
-        question: 'Ao usar uma alavanca mais longa para levantar uma carga pesada, o que se obtém?',
-        options: [
-          'Menor esforço para a mesma força resistente',
-          'Mais gravidade na carga',
-          'Redução da massa da carga',
-          'Ausência de ponto de apoio'
-        ],
-        answer: 0,
-        explanation: 'A alavanca multiplica a força aplicada conforme os braços em relação ao ponto de apoio.'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO CINEMÁTICA',
-        question: 'Um móvel varia sua velocidade de 5 m/s para 25 m/s em 4 segundos. Qual sua aceleração média?',
-        options: ['5 m/s²', '6,25 m/s²', '7,5 m/s²', '20 m/s²'],
-        answer: 0,
-        explanation: 'a = (25 - 5) / 4 = 20 / 4 = 5 m/s².'
-      },
-      {
-        type: 'blue',
-        topic: 'TRANSFORMAÇÕES DE ENERGIA',
-        question: 'Em uma usina hidrelétrica, a água represada no alto possui energia potencial que se converte em:',
-        options: [
-          'Energia cinética na queda e depois elétrica',
-          'Energia nuclear apenas',
-          'Energia magnética estática',
-          'Energia luminosa direta'
-        ],
-        answer: 0,
-        explanation: 'A água caindo ganha energia cinética e aciona turbinas/geradores para produzir energia elétrica.'
-      },
-      {
-        type: 'yellow',
-        topic: 'EXPERIMENTO: POLIAS',
-        question: 'Um sistema de polias móveis auxilia principalmente a:',
-        options: [
-          'Reduzir a força necessária para erguer uma carga',
-          'Aumentar a massa do objeto',
-          'Criar vácuo ao redor da corda',
-          'Eliminar a ação da gravidade'
-        ],
-        answer: 0,
-        explanation: 'Polias móveis dividem o peso entre os ramos da corda, reduzindo a força exigida.'
-      },
-      {
-        type: 'blue',
-        topic: 'GRAVIDADE',
-        question: 'Por que os astronautas parecem flutuar dentro de uma estação espacial em órbita?',
-        options: [
-          'Porque a gravidade lá é zero',
-          'Porque estão em queda livre contínua junto com a estação',
-          'Porque não têm massa no espaço',
-          'Porque o ar é mais leve'
-        ],
-        answer: 1,
-        explanation: 'Na órbita, a gravidade ainda existe, mas estação e astronautas caem juntos em torno da Terra em órbita.'
-      },
-      {
-        type: 'purple',
-        topic: 'DESAFIO NEWTON & ENERGIA',
-        question: 'Se a velocidade de um veículo em movimento dobra (2v), sua energia cinética torna-se:',
-        options: ['2 vezes maior', '4 vezes maior', '8 vezes maior', 'Igual'],
-        answer: 1,
-        explanation: 'Como Ec depende de v², dobrar a velocidade multiplica a energia cinética por 2² = 4.'
-      },
-      {
-        type: 'blue',
-        topic: 'MRU & GRÁFICOS',
-        question: 'Em um gráfico de posição (s) por tempo (t) de um MRU com velocidade positiva, a linha é:',
-        options: [
-          'Uma reta inclinada ascendente',
-          'Um círculo fechado',
-          'Uma linha tracejada aleatória',
-          'Sempre decrescente até zero'
-        ],
-        answer: 0,
-        explanation: 'No MRU, a posição varia linearmente com o tempo, gerando uma reta inclinada.'
-      }
+      { type: 'blue', topic: 'VELOCIDADE MÉDIA', question: 'Um rover percorre 120 km em 2 horas em linha reta. Qual foi sua velocidade média?', options: ['40 km/h', '60 km/h', '120 km/h', '240 km/h'], answer: 1, explanation: 'Velocidade média é v = Δs / Δt = 120 km / 2 h = 60 km/h.' },
+      { type: 'blue', topic: 'MRU', question: 'No Movimento Retilíneo Uniforme (MRU), o que caracteriza a velocidade de um corpo?', options: ['Aumenta sempre', 'Diminui sempre', 'Permanece constante', 'É sempre zero'], answer: 2, explanation: 'No MRU, o móvel percorre espaços iguais em intervalos de tempo iguais, logo a velocidade é constante.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: TRILHO DE AR', question: 'Em um trilho de ar sem atrito, um carrinho se move 1,5 m a cada 0,5 s. Qual é sua velocidade?', options: ['0,75 m/s', '1,0 m/s', '3,0 m/s', '5,0 m/s'], answer: 2, explanation: 'v = Δs / Δt = 1,5 m / 0,5 s = 3,0 m/s.' },
+      { type: 'blue', topic: 'VELOCIDADE MÉDIA', question: 'Uma sonda espacial viaja 900 km em 15 minutos. Qual é essa velocidade em km/h?', options: ['60 km/h', '1.800 km/h', '3.600 km/h', '13.500 km/h'], answer: 2, explanation: '15 minutos correspondem a 0,25 h. Assim, v = 900 / 0,25 = 3.600 km/h.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: CRONÔMETRO', question: 'Ao cronometrar dois pulsos de laser a 300 m de distância em 1 microssegundo (10⁻⁶ s), o que se observa?', options: ['Velocidade muito alta', 'Repouso absoluto', 'Aceleração negativa', 'Queda livre'], answer: 0, explanation: 'Dividir uma distância mensurável por um intervalo de tempo minúsculo revela uma velocidade muito elevada.' },
+      { type: 'blue', topic: 'MRU', question: 'Se um foguete em MRU mantém velocidade de 12 km/s por 10 segundos, que distância percorre?', options: ['12 km', '22 km', '120 km', '1.200 km'], answer: 2, explanation: 'Δs = v · Δt = 12 km/s · 10 s = 120 km.' },
+      { type: 'blue', topic: 'ACELERAÇÃO', question: 'Um veículo sai do repouso e atinge 20 m/s em 4 segundos de forma uniforme. Qual é sua aceleração?', options: ['2 m/s²', '5 m/s²', '16 m/s²', '80 m/s²'], answer: 1, explanation: 'a = Δv / Δt = (20 - 0) / 4 = 5 m/s².' },
+      { type: 'blue', topic: 'MRUV', question: 'No Movimento Retilíneo Uniformemente Variado (MRUV), qual grandeza permanece constante?', options: ['A posição', 'A aceleração', 'A força resultante nula', 'A energia potencial'], answer: 1, explanation: 'No MRUV, a aceleração escalar é constante e diferente de zero.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: RAMPA INCLINADA', question: 'Uma esfera desce uma rampa inclinada ganhando 3 m/s de velocidade a cada segundo. Isso indica:', options: ['MRU', 'MRUV acelerado', 'MRUV retardado', 'Equilíbrio estático'], answer: 1, explanation: 'A velocidade aumenta uniformemente a cada segundo, caracterizando MRUV acelerado com a = 3 m/s².' },
+      { type: 'blue', topic: 'ACELERAÇÃO', question: 'Um carro freia reduzindo sua velocidade de 30 m/s para 10 m/s em 5 s. Qual é a aceleração média?', options: ['-4 m/s²', '+4 m/s²', '-20 m/s²', '2 m/s²'], answer: 0, explanation: 'a = (10 - 30) / 5 = -20 / 5 = -4 m/s² (sinal negativo indica frenagem).' },
+      { type: 'purple', topic: 'DESAFIO MRUV', question: 'Um foguete parte do repouso com aceleração constante de 8 m/s². Qual velocidade atinge após 6 segundos?', options: ['14 m/s', '24 m/s', '48 m/s', '64 m/s'], answer: 2, explanation: 'v = v₀ + a · t = 0 + 8 · 6 = 48 m/s.' },
+      { type: 'blue', topic: '1ª LEI DE NEWTON', question: 'A 1ª Lei de Newton, também chamada de Princípio da Inércia, afirma que um corpo tende a:', options: ['Parar sempre após 5 segundos', 'Manter seu estado de repouso ou MRU sem força resultante', 'Acelerar mesmo sem forças', 'Seguir apenas trajetórias circulares'], answer: 1, explanation: 'Na ausência de força resultante externa, um corpo em repouso permanece em repouso e em movimento mantém MRU.' },
+      { type: 'blue', topic: '2ª LEI DE NEWTON', question: 'Qual é a força resultante sobre um bloco de 4 kg que adquire aceleração de 3 m/s²?', options: ['1,33 N', '7 N', '12 N', '24 N'], answer: 2, explanation: 'Pela 2ª Lei de Newton, F = m · a = 4 kg · 3 m/s² = 12 N.' },
+      { type: 'blue', topic: '3ª LEI DE NEWTON', question: 'Quando um astronauta empurra uma cápsula no espaço, a cápsula exerce sobre ele uma força:', options: ['Menor e no mesmo sentido', 'Igual em módulo, mesma direção e sentido oposto', 'Nula por falta de ar', 'Maior apenas se a cápsula for pesada'], answer: 1, explanation: 'Pela 3ª Lei de Newton (ação e reação), as forças têm mesma intensidade e direção, mas sentidos opostos.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: DINAMÔMETRO', question: 'Se aplicarmos o dobro da força resultante sobre o mesmo carrinho (massa constante), sua aceleração:', options: ['Cai pela metade', 'Dobra', 'Permanece igual', 'Torna-se zero'], answer: 1, explanation: 'Como F = m · a e m é constante, a aceleração é diretamente proporcional à força (dobra).' },
+      { type: 'yellow', topic: 'EXPERIMENTO: FOGUETE DE ÁGUA', question: 'Um foguete de garrafa PET sobe quando a água e o ar são expelidos para baixo. Qual princípio explica a subida?', options: ['Ação e reação (3ª Lei)', 'Refração da luz', 'Dilatação térmica', 'Indução magnética'], answer: 0, explanation: 'O foguete empurra a massa para baixo e recebe reação para cima.' },
+      { type: 'purple', topic: 'DESAFIO DE NEWTON', question: 'Uma força de 30 N atua sobre um corpo de 6 kg. Se a massa dobrar mantendo os 30 N, a nova aceleração será:', options: ['10 m/s²', '5 m/s²', '2,5 m/s²', '2 m/s²'], answer: 2, explanation: 'Com 6 kg, a = 30/6 = 5 m/s². Dobrando a massa para 12 kg, a = 30/12 = 2,5 m/s².' },
+      { type: 'blue', topic: 'FORÇA E MOVIMENTO', question: 'O que acontece quando as forças que puxam uma caixa para a esquerda e para a direita têm o mesmo módulo?', options: ['A força resultante é nula', 'A caixa acelera para a direita', 'A massa da caixa aumenta', 'Surge gravidade artificial'], answer: 0, explanation: 'Forças opostas de mesma intensidade se cancelam, deixando a força resultante igual a zero.' },
+      { type: 'blue', topic: 'GRAVITAÇÃO', question: 'O que mantém os planetas em órbita ao redor do Sol?', options: ['Magnetismo do vácuo', 'Força gravitacional', 'Pressão atmosférica', 'Resistência do ar'], answer: 1, explanation: 'A atração gravitacional entre o Sol e os planetas fornece a força que mantém as órbitas.' },
+      { type: 'blue', topic: 'MASSA X PESO', question: 'Um astronauta viaja da Terra para a Lua (onde a gravidade é menor). O que acontece com sua MASSA e seu PESO?', options: ['Ambos diminuem', 'A massa não muda e o peso diminui', 'A massa diminui e o peso não muda', 'Ambos aumentam'], answer: 1, explanation: 'Massa mede quantidade de matéria (constante); peso é P = m · g e diminui onde g é menor.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: QUEDA NO VÁCUO', question: 'No vácuo, uma pena e uma esfera de chumbo são soltas da mesma altura. Qual chega primeiro ao solo?', options: ['A esfera de chumbo', 'A pena', 'Chegam juntas', 'Nenhuma cai'], answer: 2, explanation: 'Sem resistência do ar, todos os corpos em queda livre têm a mesma aceleração gravitacional.' },
+      { type: 'blue', topic: 'GRAVIDADE', question: 'Considerando g ≈ 10 m/s², qual é o peso de um robô de 15 kg na superfície da Terra?', options: ['1,5 N', '15 N', '25 N', '150 N'], answer: 3, explanation: 'Peso P = m · g = 15 kg · 10 m/s² = 150 N.' },
+      { type: 'purple', topic: 'DESAFIO GRAVITACIONAL', question: 'Se a distância entre dois corpos celestes dobrar, como fica a força gravitacional entre eles?', options: ['Dobra', 'Fica 4 vezes menor', 'Fica 2 vezes menor', 'Quadruplica'], answer: 1, explanation: 'Pela Lei da Gravitação Universal, a força é inversamente proporcional ao quadrado da distância (1/2² = 1/4).' },
+      { type: 'blue', topic: 'ENERGIA CINÉTICA', question: 'A energia cinética de um corpo em movimento depende diretamente de:', options: ['Apenas da cor do corpo', 'Massa e velocidade ao quadrado', 'Temperatura e pressão', 'Altura e densidade do fluido'], answer: 1, explanation: 'Energia cinética é Ec = (m · v²) / 2, dependendo da massa e do quadrado da velocidade.' },
+      { type: 'blue', topic: 'ENERGIA POTENCIAL', question: 'Um satélite ou objeto elevado a uma altura h em relação ao solo possui principalmente:', options: ['Energia potencial gravitacional', 'Energia térmica apenas', 'Energia sonora', 'Zero energia mecânica'], answer: 0, explanation: 'A energia potencial gravitacional depende da posição em altura: Epg = m · g · h.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: PÊNDULO', question: 'No ponto mais alto da oscilação de um pêndulo simples (instante de inversão), o que ocorre?', options: ['Energia cinética é máxima', 'Energia potencial é máxima e velocidade é nula', 'A massa zera', 'Não há gravidade'], answer: 1, explanation: 'No ponto mais alto, a altura é máxima (Epg máxima) e o pêndulo para momentaneamente antes de voltar.' },
+      { type: 'blue', topic: 'TRANSFORMAÇÕES DE ENERGIA', question: 'Em um painel solar em órbita, ocorre qual transformação principal de energia?', options: ['Luminosa em elétrica', 'Térmica em nuclear', 'Sonora em mecânica', 'Elástica em gravitacional'], answer: 0, explanation: 'Células fotovoltaicas convertem energia luminosa da luz solar em energia elétrica.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: MOLA COMPRIMIDA', question: 'Ao comprimir uma mola e soltar um carrinho, qual transformação de energia acontece?', options: ['Energia potencial elástica em cinética', 'Energia química em gravitacional', 'Energia elétrica em magnética', 'Energia nuclear em térmica'], answer: 0, explanation: 'A energia armazenada na deformação da mola impulsiona o carrinho, virando energia cinética.' },
+      { type: 'purple', topic: 'DESAFIO DE ENERGIA', question: 'Um corpo de 2 kg atinge velocidade de 4 m/s. Qual é sua energia cinética?', options: ['8 J', '16 J', '32 J', '4 J'], answer: 1, explanation: 'Ec = (m · v²) / 2 = (2 · 4²) / 2 = (2 · 16) / 2 = 16 Joules.' },
+      { type: 'blue', topic: 'CONSERVAÇÃO DE ENERGIA', question: 'Pelo Princípio da Conservação da Energia, a energia total de um sistema isolado:', options: ['É criada do nada constantemente', 'Pode se transformar, mas não é criada nem destruída', 'Sempre vira calor instantaneamente', 'Desaparece no vácuo'], answer: 1, explanation: 'A energia se transforma de uma forma para outra, conservando-se em um sistema isolado.' },
+      { type: 'blue', topic: 'TRANSFORMAÇÕES DE ENERGIA', question: 'Em um motor elétrico de uma sonda, ocorre principalmente a transformação de:', options: ['Energia elétrica em energia mecânica', 'Energia luminosa em química', 'Energia potencial em massa', 'Som em gravidade'], answer: 0, explanation: 'Motores elétricos convertem energia elétrica em movimento (energia mecânica).' },
+      { type: 'purple', topic: 'DESAFIO ENERGIA POTENCIAL', question: 'Qual a energia potencial gravitacional de um pacote de 5 kg a 6 m de altura (g = 10 m/s²)?', options: ['30 J', '110 J', '300 J', '600 J'], answer: 2, explanation: 'Epg = m · g · h = 5 · 10 · 6 = 300 Joules.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: ATRITO E CALOR', question: 'Esfregando as mãos rapidamente uma na outra, parte da energia mecânica vira:', options: ['Energia térmica', 'Energia gravitacional', 'Energia nuclear', 'Ondas de rádio'], answer: 0, explanation: 'O atrito dissipa energia mecânica aumentando a temperatura (energia térmica).' },
+      { type: 'blue', topic: 'FORÇA E MOVIMENTO', question: 'Qual grandeza mede a tendência de um corpo resistir a mudanças em seu estado de movimento?', options: ['Velocidade', 'Inércia (massa)', 'Pressão', 'Frequência'], answer: 1, explanation: 'A inércia está associada à massa do corpo: quanto maior a massa, maior a resistência à aceleração.' },
+      { type: 'blue', topic: 'VELOCIDADE MÉDIA', question: 'Se um ônibus espacial percorre 450 km em 1,5 hora, qual é sua velocidade média?', options: ['200 km/h', '300 km/h', '450 km/h', '675 km/h'], answer: 1, explanation: 'v = 450 km / 1,5 h = 300 km/h.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: ALAVANCA', question: 'Ao usar uma alavanca mais longa para levantar uma carga pesada, o que se obtém?', options: ['Menor esforço para a mesma força resistente', 'Mais gravidade na carga', 'Redução da massa da carga', 'Ausência de ponto de apoio'], answer: 0, explanation: 'A alavanca multiplica a força aplicada conforme os braços em relação ao ponto de apoio.' },
+      { type: 'purple', topic: 'DESAFIO CINEMÁTICA', question: 'Um móvel varia sua velocidade de 5 m/s para 25 m/s em 4 segundos. Qual sua aceleração média?', options: ['5 m/s²', '6,25 m/s²', '7,5 m/s²', '20 m/s²'], answer: 0, explanation: 'a = (25 - 5) / 4 = 20 / 4 = 5 m/s².' },
+      { type: 'blue', topic: 'TRANSFORMAÇÕES DE ENERGIA', question: 'Em uma usina hidrelétrica, a água represada no alto possui energia potencial que se converte em:', options: ['Energia cinética na queda e depois elétrica', 'Energia nuclear apenas', 'Energia magnética estática', 'Energia luminosa direta'], answer: 0, explanation: 'A água caindo ganha energia cinética e aciona turbinas/geradores para produzir energia elétrica.' },
+      { type: 'yellow', topic: 'EXPERIMENTO: POLIAS', question: 'Um sistema de polias móveis auxilia principalmente a:', options: ['Reduzir a força necessária para erguer uma carga', 'Aumentar a massa do objeto', 'Criar vácuo ao redor da corda', 'Eliminar a ação da gravidade'], answer: 0, explanation: 'Polias móveis dividem o peso entre os ramos da corda, reduzindo a força exigida.' },
+      { type: 'blue', topic: 'GRAVIDADE', question: 'Por que os astronautas parecem flutuar dentro de uma estação espacial em órbita?', options: ['Porque a gravidade lá é zero', 'Porque estão em queda livre contínua junto com a estação', 'Porque não têm massa no espaço', 'Porque o ar é mais leve'], answer: 1, explanation: 'Na órbita, a gravidade ainda existe, mas estação e astronautas caem juntos em torno da Terra em órbita.' },
+      { type: 'purple', topic: 'DESAFIO NEWTON & ENERGIA', question: 'Se a velocidade de um veículo em movimento dobra (2v), sua energia cinética torna-se:', options: ['2 vezes maior', '4 vezes maior', '8 vezes maior', 'Igual'], answer: 1, explanation: 'Como Ec depende de v², dobrar a velocidade multiplica a energia cinética por 2² = 4.' },
+      { type: 'blue', topic: 'MRU & GRÁFICOS', question: 'Em um gráfico de posição (s) por tempo (t) de um MRU com velocidade positiva, a linha é:', options: ['Uma reta inclinada ascendente', 'Um círculo fechado', 'Uma linha tracejada aleatória', 'Sempre decrescente até zero'], answer: 0, explanation: 'No MRU, a posição varia linearmente com o tempo, gerando uma reta inclinada.' }
     ];
 
     const COSMIC_CARDS = [
-      {
-        id: 'shield',
-        name: 'Escudo Gravitacional',
-        desc: 'Protege automaticamente contra 1 Falha Física (recuo ou perda de turno).'
-      },
-      {
-        id: 'boost',
-        name: 'Propulsão Extra',
-        desc: 'Avança +2 casas imediatamente ao ativar e ganha +70 pontos.'
-      },
-      {
-        id: 'points',
-        name: 'Supercarga Quântica',
-        desc: 'Ganha +140 pontos imediatos para sua tripulação.'
-      },
-      {
-        id: 'warp',
-        name: 'Salto de Dobra',
-        desc: 'Avança +3 casas com impulso espacial e ganha +90 pontos.'
-      }
+      { id: 'shield', name: 'Escudo Gravitacional', desc: 'Protege automaticamente contra 1 Falha Física (recuo ou perda de turno).' },
+      { id: 'boost', name: 'Propulsão Extra', desc: 'Avança +2 casas imediatamente ao ativar e ganha +70 pontos.' },
+      { id: 'points', name: 'Supercarga Quântica', desc: 'Ganha +140 pontos imediatos para sua tripulação.' },
+      { id: 'warp', name: 'Salto de Dobra', desc: 'Avança +3 casas com impulso espacial e ganha +90 pontos.' }
     ];
 
     const PLAYER_COLORS = [
@@ -2302,16 +1878,12 @@
       { name: 'Ciano Quasar', hex: '#3bc9db' }
     ];
 
-    /* =======================================================================
-       MÓDULO 4: CONFIGURAÇÃO DAS 30 CASAS DO TABULEIRO SERPENTEADO
-       ======================================================================= */
     function buildBoardTiles() {
       const tiles = [];
       const cols = 6;
       const rows = 5;
       const startX = 125;
       const endX = 875;
-      // Começa em CIMA (y = 95) e serpenteia descendo até a Estação Final embaixo (y = 535)
       const topY = 95;
       const bottomY = 535;
       const stepX = (endX - startX) / (cols - 1);
@@ -2322,7 +1894,6 @@
       for (let i = 0; i < 30; i++) {
         const rowFromTop = Math.floor(i / cols);
         const colInRow = i % cols;
-        // Linha par (0, 2, 4): esquerda -> direita; Linha ímpar (1, 3): direita -> esquerda
         const actualCol = rowFromTop % 2 === 0 ? colInRow : (cols - 1 - colInRow);
         const x = startX + actualCol * stepX;
         const y = topY + rowFromTop * stepY;
@@ -2356,22 +1927,11 @@
           shortName = 'Desafio Especial';
         }
 
-        tiles.push({
-          index: i,
-          number: i + 1,
-          x,
-          y,
-          type,
-          label,
-          shortName
-        });
+        tiles.push({ index: i, number: i + 1, x, y, type, label, shortName });
       }
       return tiles;
     }
 
-    /* =======================================================================
-       MÓDULO 5: CONTROLADOR PRINCIPAL DO JOGO FÍSICA QUEST
-       ======================================================================= */
     class FisicaQuestGame {
       constructor() {
         this.audio = new RetroAudioEngine();
@@ -2381,14 +1941,7 @@
         );
         this.tiles = buildBoardTiles();
 
-        // Configurações
-        this.settings = {
-          sound: true,
-          crt: true,
-          fastSpeed: false
-        };
-
-        // Configuração da próxima partida
+        this.settings = { sound: true, crt: true, fastSpeed: false };
         this.setupCount = 2;
         this.setupPlayers = [
           { name: 'Astronauta 1', color: PLAYER_COLORS[0].hex },
@@ -2397,7 +1950,6 @@
           { name: 'Astronauta 4', color: PLAYER_COLORS[3].hex }
         ];
 
-        // Estado da partida ativa
         this.players = [];
         this.currentPlayerIndex = 0;
         this.isBusy = false;
@@ -2441,6 +1993,10 @@
         this.btnRollDice = document.getElementById('btn-roll-dice');
 
         this.scoreboardList = document.getElementById('scoreboard-list');
+        this.sabotageSelect = document.getElementById('sabotage-target-select');
+        this.btnSabotageBack1 = document.getElementById('btn-sabotage-back1');
+        this.btnSabotageSkip1 = document.getElementById('btn-sabotage-skip1');
+        this.btnSabotageBack3 = document.getElementById('btn-sabotage-back3');
         this.gameLogList = document.getElementById('game-log-list');
 
         this.modalChallenge = document.getElementById('modal-challenge');
@@ -2457,7 +2013,6 @@
       }
 
       bindEvents() {
-        // Menu Principal
         document.getElementById('btn-go-setup').addEventListener('click', () => {
           this.audio.click();
           this.showScreen('setup');
@@ -2487,7 +2042,6 @@
           });
         });
 
-        // Configurações
         document.getElementById('btn-toggle-sound').addEventListener('click', (e) => {
           this.settings.sound = !this.settings.sound;
           this.audio.enabled = this.settings.sound;
@@ -2511,7 +2065,6 @@
           e.target.className = `pixel-btn btn-sm ${this.settings.fastSpeed ? 'btn-gold' : ''}`;
         });
 
-        // Seleção de quantidade de jogadores
         document.querySelectorAll('.count-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             this.audio.click();
@@ -2533,7 +2086,6 @@
           this.startMatch();
         });
 
-        // Controles da partida
         document.getElementById('btn-game-menu').addEventListener('click', () => {
           this.audio.click();
           this.isBusy = false;
@@ -2567,12 +2119,15 @@
           }
         });
 
+        this.btnSabotageBack1.addEventListener('click', () => this.executeSabotage('back1', 150));
+        this.btnSabotageSkip1.addEventListener('click', () => this.executeSabotage('skip1', 200));
+        this.btnSabotageBack3.addEventListener('click', () => this.executeSabotage('back3', 300));
+
         this.btnCardContinue.addEventListener('click', () => {
           this.audio.click();
           this.closeChallengeAndAdvanceTurn();
         });
 
-        // Tela de Vitória
         document.getElementById('btn-play-again').addEventListener('click', () => {
           this.audio.click();
           this.startMatch();
@@ -2591,9 +2146,6 @@
         }
       }
 
-      /* =====================================================================
-         TELA DE CONFIGURAÇÃO
-         ===================================================================== */
       createRobotPreviewSVG(color) {
         return `
           <svg width="44" height="44" viewBox="0 0 16 16" aria-hidden="true">
@@ -2661,7 +2213,6 @@
             sw.addEventListener('click', () => {
               this.audio.click();
               const prevColor = this.setupPlayers[i].color;
-              // Garante que dois robôs nunca fiquem com a mesma cor: se outro robô usar col.hex, troca com ele
               const conflictIdx = this.setupPlayers.findIndex((other, idx) => idx !== i && other.color === col.hex);
               this.setupPlayers[i].color = col.hex;
               if (conflictIdx !== -1) {
@@ -2684,9 +2235,6 @@
         }
       }
 
-      /* =====================================================================
-         CONSTRUÇÃO DO TABULEIRO ESPACIAL SVG (30 CASAS SERPENTEADAS)
-         ===================================================================== */
       createSVG(tag, attrs = {}) {
         const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
         for (const [k, v] of Object.entries(attrs)) {
@@ -2700,7 +2248,6 @@
         this.boardPathLayer.innerHTML = '';
         this.boardTilesLayer.innerHTML = '';
 
-        // Grade espacial sutil de fundo no tabuleiro
         for (let gx = 40; gx < 1000; gx += 40) {
           this.boardBackdropLayer.appendChild(this.createSVG('line', {
             x1: gx, y1: 12, x2: gx, y2: 608,
@@ -2714,7 +2261,6 @@
           }));
         }
 
-        // Nó Quântico Central + Constelações + Asteroides + Sondas Orbitais no mapa SVG
         this.boardBackdropLayer.appendChild(this.createSVG('circle', {
           cx: '500', cy: '310', r: '62',
           fill: 'none', stroke: '#364fc7', 'stroke-width': '2', 'stroke-dasharray': '6 6', opacity: '0.55'
@@ -2736,7 +2282,6 @@
         coreLabel2.textContent = 'QUÂNTICO';
         this.boardBackdropLayer.appendChild(coreLabel2);
 
-        // Constelações decorativas
         const constellations = [
           [[190, 155], [225, 138], [260, 158]],
           [[735, 455], [775, 435], [810, 462]]
@@ -2755,7 +2300,6 @@
           });
         });
 
-        // Asteroides e sondas orbitais decorativos
         const asteroids = [
           { x: 255, y: 245, r: 9, fill: '#495057', hi: '#adb5bd' },
           { x: 745, y: 225, r: 11, fill: '#343a40', hi: '#868e96' },
@@ -2768,7 +2312,6 @@
           }));
         });
 
-        // Marco da Base de Lançamento (próximo à Casa 1)
         const baseTile = this.tiles[0];
         this.boardBackdropLayer.appendChild(this.createSVG('rect', {
           x: baseTile.x - 46, y: baseTile.y - 38, width: '10', height: '38',
@@ -2779,7 +2322,6 @@
           fill: '#ff6b6b', stroke: '#ffd43b', 'stroke-width': '1.5'
         }));
 
-        // Marco da Estação Final (próximo à Casa 30)
         const endTile = this.tiles[29];
         this.boardBackdropLayer.appendChild(this.createSVG('circle', {
           cx: endTile.x, cy: endTile.y, r: '44',
@@ -2794,42 +2336,24 @@
           fill: '#ff6b6b', stroke: '#fff3bf', 'stroke-width': '1.5'
         }));
 
-        // Trilha conectando as 30 casas em ordem
         let pathD = '';
         this.tiles.forEach((tile, idx) => {
           pathD += (idx === 0 ? `M ${tile.x} ${tile.y}` : ` L ${tile.x} ${tile.y}`);
         });
 
-        // Sombra / duto externo
         this.boardPathLayer.appendChild(this.createSVG('path', {
-          d: pathD,
-          fill: 'none',
-          stroke: '#060c24',
-          'stroke-width': '20',
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round'
+          d: pathD, fill: 'none', stroke: '#060c24', 'stroke-width': '20',
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round'
         }));
 
-        // Linha energética central
         this.boardPathLayer.appendChild(this.createSVG('path', {
-          d: pathD,
-          fill: 'none',
-          stroke: '#4c6ef5',
-          'stroke-width': '9',
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round'
+          d: pathD, fill: 'none', stroke: '#4c6ef5', 'stroke-width': '9',
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round'
         }));
 
-        // Pontilhado de direção / pulso energético
         this.boardPathLayer.appendChild(this.createSVG('path', {
-          d: pathD,
-          fill: 'none',
-          stroke: '#ffd43b',
-          'stroke-width': '3',
-          'stroke-dasharray': '4 12',
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          opacity: '0.9'
+          d: pathD, fill: 'none', stroke: '#ffd43b', 'stroke-width': '3',
+          'stroke-dasharray': '4 12', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.9'
         }));
 
         const colorMap = {
@@ -2846,9 +2370,7 @@
           const c = r * 0.44;
           return `${-c},${-r} ${c},${-r} ${r},${-c} ${r},${c} ${c},${r} ${-c},${r} ${-r},${c} ${-r},${-c}`;
         };
-
         const diamondPoints = (r) => `0,${-r * 1.15} ${r * 1.15},0 0,${r * 1.15} ${-r * 1.15},0`;
-
         const hexagonPoints = (r) => {
           const w = r * 1.08;
           const h = r * 0.88;
@@ -2867,133 +2389,65 @@
           });
 
           if (isSpecialStation) {
-            // Plataforma octogonal de estação espacial
             g.appendChild(this.createSVG('polygon', {
-              points: octagonPoints(r),
-              transform: 'translate(2, 5)',
-              fill: '#040714',
-              opacity: '0.78'
+              points: octagonPoints(r), transform: 'translate(2, 5)', fill: '#040714', opacity: '0.78'
             }));
             g.appendChild(this.createSVG('polygon', {
-              class: 'tile-shape',
-              points: octagonPoints(r),
-              fill: pal.fill,
-              stroke: pal.stroke,
-              'stroke-width': '3.5'
+              class: 'tile-shape', points: octagonPoints(r), fill: pal.fill, stroke: pal.stroke, 'stroke-width': '3.5'
             }));
             g.appendChild(this.createSVG('circle', {
-              cx: '0', cy: '0', r: r - 7,
-              fill: 'none', stroke: pal.hi, 'stroke-width': '1.5', 'stroke-dasharray': '4 3', opacity: '0.85'
+              cx: '0', cy: '0', r: r - 7, fill: 'none', stroke: pal.hi, 'stroke-width': '1.5', 'stroke-dasharray': '4 3', opacity: '0.85'
             }));
           } else if (tile.type === 'yellow') {
-            // Pod circular com aro orbital para Experimentos
+            g.appendChild(this.createSVG('circle', { cx: '2', cy: '5', r: r, fill: '#040714', opacity: '0.75' }));
             g.appendChild(this.createSVG('circle', {
-              cx: '2', cy: '5', r: r,
-              fill: '#040714', opacity: '0.75'
+              cx: '0', cy: '0', r: r + 4, fill: 'none', stroke: pal.hi, 'stroke-width': '1.5', 'stroke-dasharray': '5 4', opacity: '0.8'
             }));
             g.appendChild(this.createSVG('circle', {
-              cx: '0', cy: '0', r: r + 4,
-              fill: 'none', stroke: pal.hi, 'stroke-width': '1.5', 'stroke-dasharray': '5 4', opacity: '0.8'
-            }));
-            g.appendChild(this.createSVG('circle', {
-              class: 'tile-shape',
-              cx: '0', cy: '0', r: r,
-              fill: pal.fill, stroke: pal.stroke, 'stroke-width': '2.5'
+              class: 'tile-shape', cx: '0', cy: '0', r: r, fill: pal.fill, stroke: pal.stroke, 'stroke-width': '2.5'
             }));
           } else if (tile.type === 'purple') {
-            // Losango com anel para Desafios Especiais
             g.appendChild(this.createSVG('polygon', {
-              points: diamondPoints(r),
-              transform: 'translate(2, 5)',
-              fill: '#040714',
-              opacity: '0.75'
+              points: diamondPoints(r), transform: 'translate(2, 5)', fill: '#040714', opacity: '0.75'
             }));
             g.appendChild(this.createSVG('polygon', {
-              class: 'tile-shape',
-              points: diamondPoints(r),
-              fill: pal.fill,
-              stroke: pal.stroke,
-              'stroke-width': '2.8'
+              class: 'tile-shape', points: diamondPoints(r), fill: pal.fill, stroke: pal.stroke, 'stroke-width': '2.8'
             }));
           } else if (tile.type === 'green' || tile.type === 'red') {
-            // Cápsula hexagonal para Impulso e Falha Física
             g.appendChild(this.createSVG('polygon', {
-              points: hexagonPoints(r),
-              transform: 'translate(2, 5)',
-              fill: '#040714',
-              opacity: '0.75'
+              points: hexagonPoints(r), transform: 'translate(2, 5)', fill: '#040714', opacity: '0.75'
             }));
             g.appendChild(this.createSVG('polygon', {
-              class: 'tile-shape',
-              points: hexagonPoints(r),
-              fill: pal.fill,
-              stroke: pal.stroke,
-              'stroke-width': '2.5'
+              class: 'tile-shape', points: hexagonPoints(r), fill: pal.fill, stroke: pal.stroke, 'stroke-width': '2.5'
             }));
           } else {
-            // Base chanfrada clássica para Desafios de Física (Azul)
             g.appendChild(this.createSVG('rect', {
-              x: -r + 2,
-              y: -r + 5,
-              width: r * 2,
-              height: r * 2,
-              rx: 6,
-              fill: '#040714',
-              opacity: '0.75'
+              x: -r + 2, y: -r + 5, width: r * 2, height: r * 2, rx: 6, fill: '#040714', opacity: '0.75'
             }));
             g.appendChild(this.createSVG('rect', {
-              class: 'tile-shape',
-              x: -r,
-              y: -r,
-              width: r * 2,
-              height: r * 2,
-              rx: 6,
-              fill: pal.fill,
-              stroke: pal.stroke,
-              'stroke-width': '2.5'
+              class: 'tile-shape', x: -r, y: -r, width: r * 2, height: r * 2, rx: 6, fill: pal.fill, stroke: pal.stroke, 'stroke-width': '2.5'
             }));
             g.appendChild(this.createSVG('line', {
-              x1: -r + 5,
-              y1: -r + 4,
-              x2: r - 5,
-              y2: -r + 4,
-              stroke: pal.hi,
-              'stroke-width': '2.5',
-              opacity: '0.85'
+              x1: -r + 5, y1: -r + 4, x2: r - 5, y2: -r + 4, stroke: pal.hi, 'stroke-width': '2.5', opacity: '0.85'
             }));
           }
 
-          // Número da casa
           const numText = this.createSVG('text', {
-            x: '0',
-            y: isSpecialStation ? '-4' : '-3',
-            'text-anchor': 'middle',
-            fill: '#ffffff',
-            'font-family': "'Press Start 2P', monospace",
-            'font-size': isSpecialStation ? '10' : '8.5',
-            stroke: '#050816',
-            'stroke-width': '2.5',
-            'paint-order': 'stroke'
+            x: '0', y: isSpecialStation ? '-4' : '-3', 'text-anchor': 'middle', fill: '#ffffff',
+            'font-family': "'Press Start 2P', monospace", 'font-size': isSpecialStation ? '10' : '8.5',
+            stroke: '#050816', 'stroke-width': '2.5', 'paint-order': 'stroke'
           });
           numText.textContent = String(tile.number);
           g.appendChild(numText);
 
-          // Rótulo do tipo de casa
           const typeText = this.createSVG('text', {
-            x: '0',
-            y: isSpecialStation ? '13' : '11',
-            'text-anchor': 'middle',
-            fill: '#fff9db',
-            'font-family': "'Press Start 2P', monospace",
-            'font-size': '6.5',
-            stroke: '#050816',
-            'stroke-width': '2',
-            'paint-order': 'stroke'
+            x: '0', y: isSpecialStation ? '13' : '11', 'text-anchor': 'middle', fill: '#fff9db',
+            'font-family': "'Press Start 2P', monospace", 'font-size': '6.5',
+            stroke: '#050816', 'stroke-width': '2', 'paint-order': 'stroke'
           });
           typeText.textContent = tile.label;
           g.appendChild(typeText);
 
-          // Interação do Scanner ao passar o mouse ou tocar
           const inspectTile = () => {
             const occupants = (this.players || [])
               .filter((p) => p.pos === tile.index)
@@ -3026,9 +2480,6 @@
         });
       }
 
-      /* =====================================================================
-         INICIALIZAÇÃO E ATUALIZAÇÃO DA PARTIDA
-         ===================================================================== */
       startMatch() {
         this.players = [];
         for (let i = 0; i < this.setupCount; i++) {
@@ -3097,7 +2548,6 @@
           this.currentTurnCombo.style.display = 'none';
         }
 
-        // Placar
         this.scoreboardList.innerHTML = '';
         this.players.forEach((p, idx) => {
           const block = document.createElement('div');
@@ -3161,8 +2611,91 @@
           this.scoreboardList.appendChild(block);
         });
 
+        this.renderSabotageControls(cur);
         this.renderPawns();
         this.updateBoardZoom();
+      }
+
+      renderSabotageControls(curPlayer) {
+        const rivals = (this.players || []).filter((p) => p.id !== curPlayer.id);
+        const prevVal = this.sabotageSelect.value;
+        this.sabotageSelect.innerHTML = '';
+
+        if (rivals.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Sem rivais';
+          this.sabotageSelect.appendChild(opt);
+        } else {
+          rivals.forEach((r) => {
+            const opt = document.createElement('option');
+            opt.value = String(r.id);
+            opt.textContent = `${r.name} (Casa ${r.pos + 1}${r.skipNextTurn ? ' • já pausado' : ''})`;
+            this.sabotageSelect.appendChild(opt);
+          });
+          if (prevVal && rivals.some((r) => String(r.id) === prevVal)) {
+            this.sabotageSelect.value = prevVal;
+          }
+        }
+
+        const hasRivals = rivals.length > 0 && !this.isBusy;
+        this.btnSabotageBack1.disabled = !hasRivals || curPlayer.score < 150;
+        this.btnSabotageSkip1.disabled = !hasRivals || curPlayer.score < 200;
+        this.btnSabotageBack3.disabled = !hasRivals || curPlayer.score < 300;
+      }
+
+      async executeSabotage(mode, cost) {
+        if (this.isBusy) return;
+        const attacker = this.getCurrentPlayer();
+        const targetId = Number(this.sabotageSelect.value);
+        const target = this.players.find((p) => p.id === targetId && p.id !== attacker.id);
+
+        if (!target || attacker.score < cost) return;
+
+        this.isBusy = true;
+        this.btnRollDice.disabled = true;
+        attacker.score -= cost;
+        this.renderGameUI();
+
+        const shieldIdx = target.cards.findIndex((c) => c.id === 'shield');
+        if (shieldIdx !== -1) {
+          target.cards.splice(shieldIdx, 1);
+          this.audio.correct();
+          this.addLog(`${attacker.name} gastou ${cost} pts para sabotar ${target.name}, mas o Escudo Gravitacional bloqueou!`, 'special');
+          this.isBusy = false;
+          this.btnRollDice.disabled = false;
+          this.renderGameUI();
+          return;
+        }
+
+        this.audio.wrong();
+        document.body.classList.add('screen-shake');
+        setTimeout(() => document.body.classList.remove('screen-shake'), 360);
+
+        if (mode === 'skip1') {
+          target.skipNextTurn = true;
+          this.addLog(`⚡ ${attacker.name} gastou 200 pts e deixou ${target.name} 1 rodada sem jogar!`, 'bad');
+          this.fx.spawnBurst(this.tiles[target.pos].x, this.tiles[target.pos].y, ['#ff6b6b', '#ffd43b'], 18);
+        } else {
+          const stepsBack = mode === 'back3' ? 3 : 1;
+          const backTo = Math.max(0, target.pos - stepsBack);
+          const desc = stepsBack === 3 ? '3 casas para trás' : '1 casa para trás';
+          this.addLog(`⚡ ${attacker.name} gastou ${cost} pts e jogou ${target.name} ${desc} (Casa ${backTo + 1})!`, 'bad');
+
+          while (target.pos > backTo) {
+            target.pos -= 1;
+            this.audio.step(target.pos);
+            this.renderPawns(target.id);
+            const tTile = this.tiles[target.pos];
+            this.fx.spawnBurst(tTile.x, tTile.y, ['#ff6b6b', '#ffd43b'], 9);
+            await this.sleep(520);
+          }
+          this.renderPawns(null);
+        }
+
+        this.isBusy = false;
+        this.btnRollDice.disabled = false;
+        this.renderGameUI();
       }
 
       updateBoardZoom() {
@@ -3180,7 +2713,6 @@
       renderPawns(hoppingPlayerId = null) {
         if (!this.players || this.players.length === 0) return;
 
-        // Agrupa jogadores na mesma casa para evitar sobreposição total
         const byTile = new Map();
         this.players.forEach((p) => {
           if (!byTile.has(p.pos)) byTile.set(p.pos, []);
@@ -3210,7 +2742,7 @@
             const py = tile.y + off.dy;
             const isCurrent = p.id === this.currentPlayerIndex;
             const isHopping = hoppingPlayerId === p.id;
-            const mode = p.id % 4; // 0: Voador, 1: Andante, 2: Carro, 3: Teleporte
+            const mode = p.id % 4;
 
             let g = existingMap.get(p.id);
             if (!g) {
@@ -3221,135 +2753,57 @@
               });
 
               g.appendChild(this.createSVG('circle', {
-                class: 'pawn-turn-ring',
-                cx: '0',
-                cy: '0',
-                r: '19',
-                fill: 'none',
-                stroke: '#ffd43b',
-                'stroke-width': '3',
-                'stroke-dasharray': '4 3'
+                class: 'pawn-turn-ring', cx: '0', cy: '0', r: '19',
+                fill: 'none', stroke: '#ffd43b', 'stroke-width': '3', 'stroke-dasharray': '4 3'
               }));
 
-              // Sombra no chão da casa
               g.appendChild(this.createSVG('ellipse', {
-                cx: '0',
-                cy: '12',
-                rx: '11',
-                ry: '4',
-                fill: '#040714',
-                opacity: '0.82'
+                cx: '0', cy: '12', rx: '11', ry: '4', fill: '#040714', opacity: '0.82'
               }));
 
               const spriteGroup = this.createSVG('g', { class: 'pawn-sprite-rig' });
 
-              // --- MODO 0: ROBÔ VOADOR (flutua e voa com propulsor) ---
               const flyRig = this.createSVG('g', { class: 'pawn-mode-0' });
-              flyRig.appendChild(this.createSVG('rect', {
-                x: '-12', y: '-5', width: '3', height: '7', fill: '#e9ecef', stroke: '#050816', 'stroke-width': '1'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                x: '9', y: '-5', width: '3', height: '7', fill: '#e9ecef', stroke: '#050816', 'stroke-width': '1'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                class: 'pawn-jet-flame', x: '-11.5', y: '2', width: '2', height: '6', fill: '#ffd43b'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                class: 'pawn-jet-flame', x: '9.5', y: '2', width: '2', height: '6', fill: '#ffd43b'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                class: 'pawn-body', x: '-8', y: '-11', width: '16', height: '18', rx: '3',
-                fill: p.color, stroke: '#ffffff', 'stroke-width': '2.4'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                x: '-5', y: '-8', width: '10', height: '5', fill: '#070d24'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                x: '-3', y: '-7', width: '2', height: '2', fill: '#3bc9db'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                x: '1', y: '-7', width: '2', height: '2', fill: '#3bc9db'
-              }));
-              flyRig.appendChild(this.createSVG('rect', {
-                x: '-1.5', y: '-15', width: '3', height: '4', fill: '#ffd43b'
-              }));
+              flyRig.appendChild(this.createSVG('rect', { x: '-12', y: '-5', width: '3', height: '7', fill: '#e9ecef', stroke: '#050816', 'stroke-width': '1' }));
+              flyRig.appendChild(this.createSVG('rect', { x: '9', y: '-5', width: '3', height: '7', fill: '#e9ecef', stroke: '#050816', 'stroke-width': '1' }));
+              flyRig.appendChild(this.createSVG('rect', { class: 'pawn-jet-flame', x: '-11.5', y: '2', width: '2', height: '6', fill: '#ffd43b' }));
+              flyRig.appendChild(this.createSVG('rect', { class: 'pawn-jet-flame', x: '9.5', y: '2', width: '2', height: '6', fill: '#ffd43b' }));
+              flyRig.appendChild(this.createSVG('rect', { class: 'pawn-body', x: '-8', y: '-11', width: '16', height: '18', rx: '3', fill: p.color, stroke: '#ffffff', 'stroke-width': '2.4' }));
+              flyRig.appendChild(this.createSVG('rect', { x: '-5', y: '-8', width: '10', height: '5', fill: '#070d24' }));
+              flyRig.appendChild(this.createSVG('rect', { x: '-3', y: '-7', width: '2', height: '2', fill: '#3bc9db' }));
+              flyRig.appendChild(this.createSVG('rect', { x: '1', y: '-7', width: '2', height: '2', fill: '#3bc9db' }));
+              flyRig.appendChild(this.createSVG('rect', { x: '-1.5', y: '-15', width: '3', height: '4', fill: '#ffd43b' }));
               spriteGroup.appendChild(flyRig);
 
-              // --- MODO 1: ROBÔ ANDANTE (fica no chão e caminha alternando pernas) ---
               const walkRig = this.createSVG('g', { class: 'pawn-mode-1' });
               const leftLeg = this.createSVG('g', { class: 'pawn-leg-left' });
-              leftLeg.appendChild(this.createSVG('rect', {
-                x: '-6', y: '5', width: '4', height: '6', fill: '#ced4da', stroke: '#050816', 'stroke-width': '1.2'
-              }));
-              leftLeg.appendChild(this.createSVG('rect', {
-                x: '-7', y: '9', width: '5', height: '3', fill: '#ffd43b'
-              }));
+              leftLeg.appendChild(this.createSVG('rect', { x: '-6', y: '5', width: '4', height: '6', fill: '#ced4da', stroke: '#050816', 'stroke-width': '1.2' }));
+              leftLeg.appendChild(this.createSVG('rect', { x: '-7', y: '9', width: '5', height: '3', fill: '#ffd43b' }));
               const rightLeg = this.createSVG('g', { class: 'pawn-leg-right' });
-              rightLeg.appendChild(this.createSVG('rect', {
-                x: '2', y: '5', width: '4', height: '6', fill: '#ced4da', stroke: '#050816', 'stroke-width': '1.2'
-              }));
-              rightLeg.appendChild(this.createSVG('rect', {
-                x: '2', y: '9', width: '5', height: '3', fill: '#ffd43b'
-              }));
+              rightLeg.appendChild(this.createSVG('rect', { x: '2', y: '5', width: '4', height: '6', fill: '#ced4da', stroke: '#050816', 'stroke-width': '1.2' }));
+              rightLeg.appendChild(this.createSVG('rect', { x: '2', y: '9', width: '5', height: '3', fill: '#ffd43b' }));
               walkRig.appendChild(leftLeg);
               walkRig.appendChild(rightLeg);
-              walkRig.appendChild(this.createSVG('rect', {
-                class: 'pawn-body', x: '-8', y: '-11', width: '16', height: '17', rx: '2',
-                fill: p.color, stroke: '#ffffff', 'stroke-width': '2.4'
-              }));
-              walkRig.appendChild(this.createSVG('rect', {
-                x: '-5', y: '-8', width: '10', height: '4', fill: '#070d24'
-              }));
-              walkRig.appendChild(this.createSVG('rect', {
-                x: '-3', y: '-7', width: '2', height: '2', fill: '#69db7c'
-              }));
-              walkRig.appendChild(this.createSVG('rect', {
-                x: '1', y: '-7', width: '2', height: '2', fill: '#69db7c'
-              }));
+              walkRig.appendChild(this.createSVG('rect', { class: 'pawn-body', x: '-8', y: '-11', width: '16', height: '17', rx: '2', fill: p.color, stroke: '#ffffff', 'stroke-width': '2.4' }));
+              walkRig.appendChild(this.createSVG('rect', { x: '-5', y: '-8', width: '10', height: '4', fill: '#070d24' }));
+              walkRig.appendChild(this.createSVG('rect', { x: '-3', y: '-7', width: '2', height: '2', fill: '#69db7c' }));
+              walkRig.appendChild(this.createSVG('rect', { x: '1', y: '-7', width: '2', height: '2', fill: '#69db7c' }));
               spriteGroup.appendChild(walkRig);
 
-              // --- MODO 2: ROBÔ CARRO / ROVER (vira veículo com rodas ao andar) ---
               const carRig = this.createSVG('g', { class: 'pawn-mode-2' });
-              carRig.appendChild(this.createSVG('rect', {
-                x: '-12', y: '-3', width: '24', height: '10', rx: '3',
-                fill: '#343a40', stroke: '#ffffff', 'stroke-width': '2'
-              }));
-              carRig.appendChild(this.createSVG('rect', {
-                class: 'pawn-body', x: '-7', y: '-10', width: '14', height: '8', rx: '2',
-                fill: p.color, stroke: '#ffffff', 'stroke-width': '2'
-              }));
-              carRig.appendChild(this.createSVG('rect', {
-                x: '-4', y: '-8', width: '8', height: '4', fill: '#3bc9db'
-              }));
-              // Farol dianteiro
-              carRig.appendChild(this.createSVG('rect', {
-                x: '10', y: '-1', width: '3', height: '4', fill: '#fff3bf'
-              }));
-              // Rodas no chão
-              carRig.appendChild(this.createSVG('circle', {
-                cx: '-7', cy: '8', r: '4.5', fill: '#181a2f', stroke: '#ffd43b', 'stroke-width': '2'
-              }));
-              carRig.appendChild(this.createSVG('circle', {
-                cx: '7', cy: '8', r: '4.5', fill: '#181a2f', stroke: '#ffd43b', 'stroke-width': '2'
-              }));
+              carRig.appendChild(this.createSVG('rect', { x: '-12', y: '-3', width: '24', height: '10', rx: '3', fill: '#343a40', stroke: '#ffffff', 'stroke-width': '2' }));
+              carRig.appendChild(this.createSVG('rect', { class: 'pawn-body', x: '-7', y: '-10', width: '14', height: '8', rx: '2', fill: p.color, stroke: '#ffffff', 'stroke-width': '2' }));
+              carRig.appendChild(this.createSVG('rect', { x: '-4', y: '-8', width: '8', height: '4', fill: '#3bc9db' }));
+              carRig.appendChild(this.createSVG('rect', { x: '10', y: '-1', width: '3', height: '4', fill: '#fff3bf' }));
+              carRig.appendChild(this.createSVG('circle', { cx: '-7', cy: '8', r: '4.5', fill: '#181a2f', stroke: '#ffd43b', 'stroke-width': '2' }));
+              carRig.appendChild(this.createSVG('circle', { cx: '7', cy: '8', r: '4.5', fill: '#181a2f', stroke: '#ffd43b', 'stroke-width': '2' }));
               spriteGroup.appendChild(carRig);
 
-              // --- MODO 3: ROBÔ TELEPORTE (flutua parado, teletransporta entre casas) ---
               const tpRig = this.createSVG('g', { class: 'pawn-mode-3' });
-              tpRig.appendChild(this.createSVG('circle', {
-                cx: '0', cy: '-1', r: '14', fill: 'none', stroke: '#b197fc',
-                'stroke-width': '1.8', 'stroke-dasharray': '3 3'
-              }));
-              tpRig.appendChild(this.createSVG('polygon', {
-                class: 'pawn-body', points: '0,-13 10,-2 6,10 -6,10 -10,-2',
-                fill: p.color, stroke: '#ffffff', 'stroke-width': '2.2'
-              }));
-              tpRig.appendChild(this.createSVG('rect', {
-                x: '-4', y: '-6', width: '8', height: '4', fill: '#070d24'
-              }));
-              tpRig.appendChild(this.createSVG('rect', {
-                x: '-2', y: '-5', width: '4', height: '2', fill: '#ffd43b'
-              }));
+              tpRig.appendChild(this.createSVG('circle', { cx: '0', cy: '-1', r: '14', fill: 'none', stroke: '#b197fc', 'stroke-width': '1.8', 'stroke-dasharray': '3 3' }));
+              tpRig.appendChild(this.createSVG('polygon', { class: 'pawn-body', points: '0,-13 10,-2 6,10 -6,10 -10,-2', fill: p.color, stroke: '#ffffff', 'stroke-width': '2.2' }));
+              tpRig.appendChild(this.createSVG('rect', { x: '-4', y: '-6', width: '8', height: '4', fill: '#070d24' }));
+              tpRig.appendChild(this.createSVG('rect', { x: '-2', y: '-5', width: '4', height: '2', fill: '#ffd43b' }));
               spriteGroup.appendChild(tpRig);
 
               g.appendChild(spriteGroup);
@@ -3359,14 +2813,12 @@
               this.boardPawnsLayer.appendChild(g);
             }
 
-            // Deslocamento suave e visível até a casa atual
             g.style.transition = isHopping
               ? 'transform 0.5s cubic-bezier(0.25, 0.9, 0.3, 1)'
               : 'transform 0.32s ease-out';
             g.setAttribute('transform', `translate(${px}, ${py})`);
             g.classList.toggle('moving-step', isHopping);
 
-            // Exibe apenas o visual correspondente ao robô (0, 1, 2 ou 3)
             for (let m = 0; m < 4; m++) {
               const elMode = g.querySelector(`.pawn-mode-${m}`);
               if (elMode) {
@@ -3374,7 +2826,6 @@
               }
             }
 
-            // Controla animação parada vs movimento para cada robô
             const spriteRig = g.querySelector('.pawn-sprite-rig');
             if (spriteRig) {
               spriteRig.classList.remove(
@@ -3392,7 +2843,6 @@
                 else if (mode === 2) spriteRig.classList.add('pawn-anim-car');
                 else spriteRig.classList.add('pawn-anim-teleport');
               } else if (mode === 0 || mode === 3) {
-                // Robô 1 (voador) e Robô 4 (teleporte) ficam flutuando quando parados
                 spriteRig.classList.add('pawn-idle-float');
               }
             }
@@ -3419,9 +2869,6 @@
         });
       }
 
-      /* =====================================================================
-         DADO VIRTUAL, MOVIMENTAÇÃO E CARTAS CÓSMICAS
-         ===================================================================== */
       setDiceFace(value) {
         const patterns = {
           1: [4],
@@ -3451,7 +2898,6 @@
 
         const player = this.getCurrentPlayer();
 
-        // Verifica se o jogador perde a rodada
         if (player.skipNextTurn) {
           player.skipNextTurn = false;
           this.audio.wrong();
@@ -3463,7 +2909,6 @@
           return;
         }
 
-        // Animação de rolagem do dado
         this.diceBox.classList.add('rolling');
         this.diceResultLabel.textContent = 'ROLANDO...';
         let finalValue = 1;
@@ -3480,11 +2925,9 @@
         this.diceHintLabel.textContent = `${player.name} avançando ${finalValue} casa(s)...`;
         this.addLog(`${player.name} rolou ${finalValue} no dado.`);
 
-        // Explosão de partículas ao redor do dado
         const rect = this.diceBox.getBoundingClientRect();
         this.fx.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['#ffd43b', '#4dabf7', '#51cf66'], 16);
 
-        // Move casa por casa até o limite da Casa 30 (índice 29) em velocidade bem visível
         const maxIndex = this.tiles.length - 1;
         const targetPos = Math.min(maxIndex, player.pos + finalValue);
 
@@ -3504,7 +2947,6 @@
         this.renderPawns(null);
         this.renderGameUI();
 
-        // Condição de vitória ao alcançar a Estação Final (Casa 30)
         if (player.pos >= maxIndex) {
           await this.sleep(350);
           this.triggerVictory(player);
@@ -3515,14 +2957,9 @@
       }
 
       async resolveTileEffect(player, tile) {
-        if (tile.type === 'blue') {
-          this.openQuestionModal(player, 'blue');
-        } else if (tile.type === 'yellow') {
-          this.openQuestionModal(player, 'yellow');
-        } else if (tile.type === 'purple') {
-          this.openQuestionModal(player, 'purple');
+        if (tile.type === 'blue' || tile.type === 'yellow' || tile.type === 'purple') {
+          this.openQuestionModal(player, tile.type);
         } else if (tile.type === 'green') {
-          // Casa Verde: Impulso Cósmico (+2 casas e +60 pontos)
           this.audio.correct();
           player.score += 60;
           const jumpTo = Math.min(this.tiles.length - 1, player.pos + 2);
@@ -3544,7 +2981,6 @@
           await this.sleep(450);
           this.advanceTurn();
         } else if (tile.type === 'red') {
-          // Casa Vermelha: Falha Física (verifica escudo, senão recua 2 casas ou perde turno)
           const shieldIdx = player.cards.findIndex((c) => c.id === 'shield');
           if (shieldIdx !== -1) {
             player.cards.splice(shieldIdx, 1);
@@ -3617,16 +3053,12 @@
           this.addLog(`${player.name} usou "${card.name}" e somou +140 pontos!`, 'special');
           this.renderGameUI();
         } else {
-          // Escudo fica ativo e é devolvido para o topo se clicado manualmente
           player.cards.unshift(card);
           this.addLog(`${player.name} mantém "${card.name}" pronto para bloquear a próxima Falha Física.`, 'special');
           this.renderGameUI();
         }
       }
 
-      /* =====================================================================
-         SISTEMA DE PERGUNTAS E RESPOSTAS
-         ===================================================================== */
       pickQuestion(preferredType) {
         const availableIndices = PHYSICS_QUESTIONS
           .map((_, idx) => idx)
@@ -3726,7 +3158,6 @@
           const penaltyPts = tileType === 'purple' ? 50 : 25;
           player.score = Math.max(0, player.score - penaltyPts);
 
-          // Consequência adicional se errar em Desafio Especial ou recuar 1 casa se estiver além da casa 2
           let extraPen = '';
           if (player.pos > 1) {
             player.pos -= 1;
@@ -3762,9 +3193,6 @@
         this.renderGameUI();
       }
 
-      /* =====================================================================
-         TELA DE VITÓRIA
-         ===================================================================== */
       triggerVictory(winner) {
         this.isBusy = false;
         this.audio.victory();
@@ -3795,9 +3223,6 @@
         this.showScreen('victory');
       }
 
-      /* =====================================================================
-         LOOP DE ANIMAÇÃO PRINCIPAL
-         ===================================================================== */
       startLoop() {
         const tick = () => {
           this.fx.updateAndRender();
@@ -3807,7 +3232,6 @@
       }
     }
 
-    // Inicialização segura ao carregar a página
     window.addEventListener('DOMContentLoaded', () => {
       window.fisicaQuestGame = new FisicaQuestGame();
     });
